@@ -1,6 +1,6 @@
 // One row of a list of values to copy: the value itself (click = copy), a copy icon and, if needed,
-// a delete icon. The rows of one list are in a white card (createValueCard). Used by "Saved values" (Notes tab) and by the test data (Utilities tab),
-// so both lists look and work the same way.
+// a "generate again" or a delete icon. The rows of one list are in a white card (createValueCard).
+// Used by "Saved values" (Notes tab), the test data and the generators (Utilities tab), so the lists look and work the same way.
 
 import {t} from './languages.js';
 
@@ -80,6 +80,7 @@ export function createValueDisplay(value) {
 }
 
 const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>';
+export const REGENERATE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>';
 const DELETE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 function createIconButton(className, action, titleKey, icon) {
@@ -105,7 +106,8 @@ export function createValueCard() {
 // attributes: data-* attributes of the row, so the click handler knows which value it is.
 // label: optional grey caption before the value.
 // singleLine: long values are cut with "…" and shown in full in the tooltip.
-export function createValueRow(value, {attributes = {}, label = '', singleLine = false, withDelete = false} = {}) {
+// withRegenerate: a ↻ button before the copy button (data-action "regenerate-value").
+export function createValueRow(value, {attributes = {}, label = '', singleLine = false, withRegenerate = false, withDelete = false} = {}) {
   const row = document.createElement('div');
   row.className = 'value-row';
   row.setAttribute('role', 'listitem');
@@ -132,7 +134,13 @@ export function createValueRow(value, {attributes = {}, label = '', singleLine =
   }
 
   mainButton.append(createValueDisplay(value));
-  row.append(mainButton, createIconButton('copy-btn', 'copy-value', 'copy', COPY_ICON));
+  row.append(mainButton);
+
+  if (withRegenerate) {
+    row.append(createIconButton('regenerate-btn', 'regenerate-value', 'generatorRegenerate', REGENERATE_ICON));
+  }
+
+  row.append(createIconButton('copy-btn', 'copy-value', 'copy', COPY_ICON));
 
   if (withDelete) {
     row.append(createIconButton('delete-btn', 'delete-value', 'delete', DELETE_ICON));

@@ -11,7 +11,8 @@ const STORAGE_KEYS = Object.freeze({
   screenshotEditorSettings: 'screenshotEditorSettings',
   reloadTimerSeconds: 'reloadTimerSeconds',
   gifScale: 'gifScale',
-  testData: 'testData'
+  testData: 'testData',
+  generators: 'generators'
 });
 
 function getStoredString(key, fallbackValue) {
@@ -106,7 +107,8 @@ export function setNotebookContent(content) {
 export const SYNCED_STORAGE_KEYS = Object.freeze({
   savedValues: STORAGE_KEYS.savedValues,
   notebookContent: STORAGE_KEYS.notebookContent,
-  testData: STORAGE_KEYS.testData
+  testData: STORAGE_KEYS.testData,
+  generators: STORAGE_KEYS.generators
 });
 
 // Last used tool, colour and line thickness in the screenshot editor.
@@ -167,4 +169,19 @@ export function setStoredTestData(testData) {
 // Back to the default set.
 export function removeStoredTestData() {
   localStorage.removeItem(STORAGE_KEYS.testData);
+}
+
+// Generators (Utilities tab, edited on the test data page).
+// null: the user never changed them, the default set is used (scripts/generators.js).
+// scripts/generators.js checks the structure.
+export function getStoredGenerators() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.generators));
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredGenerators(generators) {
+  return setStoredString(STORAGE_KEYS.generators, JSON.stringify(generators));
 }

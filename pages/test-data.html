@@ -49,6 +49,11 @@
           <span class="group-item-name i18n" data-i18n="SaveAndCopyValues"></span>
           <span id="savedValuesCount" class="group-item-count"></span>
         </div>
+        <div id="generatorsItem" class="group-item saved-values-item" role="button" tabindex="0">
+          <svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M9 12h6M12 9v6"/></svg>
+          <span class="group-item-name i18n" data-i18n="generators"></span>
+          <span id="generatorsCount" class="group-item-count"></span>
+        </div>
       </aside>
 
       <section class="group-panel">
@@ -77,6 +82,20 @@
             </button>
           </div>
           <p class="saved-values-hint i18n" data-i18n="savedValuesPageHint"></p>
+        </div>
+
+        <div id="generatorsEditor" class="group-editor" hidden>
+          <div class="group-editor-header">
+            <h2 class="saved-values-title i18n" data-i18n="generators"></h2>
+          </div>
+          <p class="saved-values-hint i18n" data-i18n="generatorsPageHint"></p>
+          <div class="section-card">
+            <div id="generatorList" class="value-list"></div>
+            <button id="addGeneratorButton" class="text-button" type="button">
+              + <span class="i18n" data-i18n="generatorAdd"></span>
+            </button>
+          </div>
+          <div id="generatorsHelp" class="mask-help"></div>
         </div>
       </section>
     </main>

@@ -6,10 +6,11 @@
 //   section {name, values: [value]}  - a section with an empty name has no header (a group without subgroups)
 //   value   {label, value}           - label is optional, value is copied exactly as it is (spaces included)
 //
-// The export file also has the saved values of the Notes tab (they are edited on the same page).
+// The export file also has the saved values of the Notes tab and the generators (they are edited on the same page).
 
 import {DEFAULT_TEST_DATA_GROUPS} from './test-data-defaults.js';
 import {getStoredTestData, normalizeSavedValues, removeStoredTestData, setStoredTestData} from './storage.js';
+import {normalizeGenerators} from './generators.js';
 import {t} from './languages.js';
 
 const STORAGE_VERSION = 1;
@@ -76,19 +77,22 @@ export function resetGroups() {
   return getDefaultGroups();
 }
 
-// The file has the test data groups and the saved values (Notes tab).
-export function createExportText(groups, savedValues) {
+// The file has the test data groups, the saved values (Notes tab) and the generators.
+// Generators with an empty name or a wrong mask are kept too: they are the user's unfinished work.
+export function createExportText(groups, savedValues, generators) {
   return JSON.stringify({
     format: EXPORT_FORMAT,
     version: STORAGE_VERSION,
     groups: normalizeGroups(groups),
-    savedValues: normalizeSavedValues(savedValues)
+    savedValues: normalizeSavedValues(savedValues),
+    generators: normalizeGenerators(generators)
   }, null, 2);
 }
 
-// Accepts an exported file ({format, version, groups, savedValues}) or just the list of groups.
-// Returns {groups, savedValues}: null for a part the file does not have (that part is not replaced);
-// null instead of the object if the text is not JSON or has neither part.
+// Accepts an exported file ({format, version, groups, savedValues, generators}) or just the list of groups.
+// Returns {groups, savedValues, generators}: null for a part the file does not have (that part is not replaced);
+// null instead of the object if the text is not JSON or has none of the parts.
+// The masks of the imported generators are checked on the settings page, the same way as typed ones.
 export function parseImportText(text) {
   let parsed;
 
@@ -100,10 +104,11 @@ export function parseImportText(text) {
 
   const groups = normalizeGroups(Array.isArray(parsed) ? parsed : parsed?.groups);
   const savedValues = Array.isArray(parsed?.savedValues) ? normalizeSavedValues(parsed.savedValues) : null;
+  const generators = Array.isArray(parsed?.generators) ? normalizeGenerators(parsed.generators) : null;
 
-  if (groups.length === 0 && savedValues === null) {
+  if (groups.length === 0 && savedValues === null && generators === null) {
     return null;
   }
 
-  return {groups: groups.length > 0 ? groups : null, savedValues};
+  return {groups: groups.length > 0 ? groups : null, savedValues, generators};
 }

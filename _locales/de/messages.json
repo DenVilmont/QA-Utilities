@@ -195,6 +195,30 @@
    "generateTextLine": {
       "message": "Textzeile"
    },
+   "generatorAdd": {
+      "message": "Generator hinzufügen"
+   },
+   "generatorMask": {
+      "message": "Maske"
+   },
+   "generatorName": {
+      "message": "Name"
+   },
+   "generatorNameRequired": {
+      "message": "Namen eingeben"
+   },
+   "generatorRegenerate": {
+      "message": "Neu generieren"
+   },
+   "generators": {
+      "message": "Generatoren"
+   },
+   "generatorsPageHint": {
+      "message": "Generatoren des Tabs „Dienstprogramme“: Bei jedem Öffnen des Panels liefert jeder einen neuen Wert nach seiner Maske. Änderungen werden sofort gespeichert. An ⠿ ziehen, um die Reihenfolge zu ändern. Ein Generator ohne Namen oder mit fehlerhafter Maske wird im Panel nicht angezeigt."
+   },
+   "generatorsSettings": {
+      "message": "Generator-Einstellungen"
+   },
    "gifSize": {
       "message": "GIF-Größe (wird für das nächste Mal gespeichert)"
    },
@@ -203,6 +227,15 @@
    },
    "hexUp": {
       "message": "Erhöhen"
+   },
+   "importPartGenerators": {
+      "message": "Generatoren ($1)"
+   },
+   "importPartGroups": {
+      "message": "Gruppen ($1)"
+   },
+   "importPartSavedValues": {
+      "message": "gespeicherte Werte ($1)"
    },
    "insertBusy": {
       "message": "Der vorherige Wert wird noch getippt: „Stopp“ oder Esc drücken"
@@ -264,6 +297,162 @@
    "loremIpsum": {
       "message": "Lorem ipsum"
    },
+   "maskErrorEmpty": {
+      "message": "Leere Klammern an Position $1"
+   },
+   "maskErrorEmptyMask": {
+      "message": "Maske eingeben"
+   },
+   "maskErrorNesting": {
+      "message": "Gruppe in einer Gruppe an Position $1: nur eine Gruppenebene ist erlaubt"
+   },
+   "maskErrorRepeat": {
+      "message": "Falsche Wiederholung „$1“ an Position $2: eine Zahl von 1 bis $3 ist nötig"
+   },
+   "maskErrorTooLong": {
+      "message": "Das Ergebnis ist zu lang: $1 Zeichen (höchstens $2)"
+   },
+   "maskErrorUnclosed": {
+      "message": "Die Klammer „{“ an Position $1 ist nicht geschlossen"
+   },
+   "maskErrorUnexpectedClose": {
+      "message": "„}“ an Position $1 hat keine öffnende Klammer (um sie als Text auszugeben, \\} schreiben)"
+   },
+   "maskErrorUnknown": {
+      "message": "Unbekannter Befehl $1 an Position $2"
+   },
+   "maskExampleCode": {
+      "message": "Code: drei Buchstaben, Bindestrich, vier Ziffern"
+   },
+   "maskExampleDate": {
+      "message": "heutiges Datum"
+   },
+   "maskExampleEmail": {
+      "message": "E-Mail, die nicht existieren kann: die Domain .test ist reserviert und empfängt nie Post"
+   },
+   "maskExampleLogin": {
+      "message": "Benutzername"
+   },
+   "maskExamplePhone": {
+      "message": "spanische Handynummer"
+   },
+   "maskHelpAlnum": {
+      "message": "Buchstabe oder Ziffer"
+   },
+   "maskHelpCapital": {
+      "message": "Großbuchstabe A–Z"
+   },
+   "maskHelpColumnExample": {
+      "message": "Beispiel"
+   },
+   "maskHelpColumnMask": {
+      "message": "Maske"
+   },
+   "maskHelpColumnMeaning": {
+      "message": "Ergebnis"
+   },
+   "maskHelpCommands": {
+      "message": "Zufallszeichen"
+   },
+   "maskHelpDates": {
+      "message": "Datum und Uhrzeit"
+   },
+   "maskHelpDay": {
+      "message": "Tag, 01–31"
+   },
+   "maskHelpDigit": {
+      "message": "Ziffer 0–9"
+   },
+   "maskHelpEscapeBackslash": {
+      "message": "\\\\ gibt einen Backslash aus; vor anderen Zeichen wird \\ unverändert ausgegeben"
+   },
+   "maskHelpEscapeBrackets": {
+      "message": "\\{ und \\} geben die Klammern selbst aus, zum Beispiel in JSON"
+   },
+   "maskHelpEscapeTitle": {
+      "message": "Klammern und Backslash als Text"
+   },
+   "maskHelpExamples": {
+      "message": "Beispiele"
+   },
+   "maskHelpGroup": {
+      "message": "Gruppe: Klammern mit anderen Klammern darin; alles darin wird zusammen wiederholt"
+   },
+   "maskHelpGroupColon": {
+      "message": "„:“ in einer Gruppe ist Text, außer es folgen eine Zahl und die schließende Klammer"
+   },
+   "maskHelpGroupText": {
+      "message": "eine Gruppe kann Text enthalten: drei Ziffern und ein Bindestrich, dreimal"
+   },
+   "maskHelpHours": {
+      "message": "Stunden, 00–23"
+   },
+   "maskHelpIntro": {
+      "message": "Text wird unverändert ausgegeben. Befehle stehen in geschweiften Klammern { }. Bei jeder Generierung werden die Zufallszeichen neu gewählt. Die Beispiele rechts wurden beim Öffnen der Seite aus diesen Masken erzeugt."
+   },
+   "maskHelpLetter": {
+      "message": "beliebiger Buchstabe, groß oder klein"
+   },
+   "maskHelpMinutes": {
+      "message": "Minuten, 00–59"
+   },
+   "maskHelpMonth": {
+      "message": "Monat, 01–12"
+   },
+   "maskHelpRepeat": {
+      "message": "„:N“ vor der schließenden Klammer wiederholt die Klammern N-mal (1–1000), jedes Mal mit neuen Zufallszeichen"
+   },
+   "maskHelpRepeatSeveral": {
+      "message": "der ganze Klammerinhalt wird wiederholt: zwei Großbuchstaben und eine Ziffer, zweimal"
+   },
+   "maskHelpRepeatTitle": {
+      "message": "Wiederholung und Gruppen"
+   },
+   "maskHelpRules": {
+      "message": "Regeln und häufige Fehler"
+   },
+   "maskHelpSeconds": {
+      "message": "Sekunden, 00–59"
+   },
+   "maskHelpSeveral": {
+      "message": "mehrere Befehle in einem Klammerpaar: hier zwei Großbuchstaben und eine Ziffer"
+   },
+   "maskHelpSmall": {
+      "message": "Kleinbuchstabe a–z"
+   },
+   "maskHelpTimestamp": {
+      "message": "Unix-Zeit: Sekunden seit dem 01.01.1970 (UTC), 10 Ziffern"
+   },
+   "maskHelpTitle": {
+      "message": "So schreibt man eine Maske"
+   },
+   "maskHelpYear2": {
+      "message": "Jahr, zwei Ziffern"
+   },
+   "maskHelpYear4": {
+      "message": "Jahr, vier Ziffern"
+   },
+   "maskRuleCase": {
+      "message": "Groß- und Kleinschreibung zählt: {MM} ist der Monat, {mm} die Minuten, {dd} ist ein Fehler."
+   },
+   "maskRuleInvalid": {
+      "message": "Ein Generator ohne Namen oder mit fehlerhafter Maske wird gespeichert, aber erst im Panel angezeigt, wenn er korrigiert ist."
+   },
+   "maskRuleLength": {
+      "message": "Das Ergebnis darf höchstens 10000 Zeichen lang sein."
+   },
+   "maskRuleMix": {
+      "message": "Datum und Befehle dürfen nicht in denselben Klammern stehen: statt {DDA} schreiben Sie {DD}{A}."
+   },
+   "maskRuleNesting": {
+      "message": "Eine Gruppe darf keine andere Gruppe enthalten: {{{A}}} ist ein Fehler."
+   },
+   "maskRuleRepeat": {
+      "message": "Die Wiederholung ist eine Zahl von 1 bis 1000: {A:0} und {A:x} sind Fehler."
+   },
+   "maskRuleTime": {
+      "message": "Datum und Uhrzeit sind lokal, zum Zeitpunkt der Generierung: beim Öffnen des Panels oder beim Klick auf ↻."
+   },
    "minutesShort": {
       "message": "Min."
    },
@@ -272,6 +461,9 @@
    },
    "noSiteAccess": {
       "message": "Kein Zugriff auf Websites. Klicken Sie erneut auf eine Aufnahme-Schaltfläche und wählen Sie „Zulassen“ oder stellen Sie in chrome://extensions den Websitezugriff auf „Auf allen Websites“."
+   },
+   "noValidGenerators": {
+      "message": "Keine gültigen Generatoren eingerichtet"
    },
    "notepad": {
       "message": "Notizblock"
@@ -394,19 +586,13 @@
       "message": "Importieren"
    },
    "testDataImportConfirm": {
-      "message": "Alle Gruppen durch $1 Gruppen aus der Datei ersetzen?"
-   },
-   "testDataImportConfirmBoth": {
-      "message": "Gruppen ($1) und gespeicherte Werte ($2) durch die aus der Datei ersetzen?"
-   },
-   "testDataImportConfirmSaved": {
-      "message": "Gespeicherte Werte durch $1 Werte aus der Datei ersetzen?"
+      "message": "Durch die Daten aus der Datei ersetzen: $1? Was die Datei nicht enthält, bleibt unverändert."
    },
    "testDataImportFailed": {
       "message": "Die Datei enthält keine Testdaten-Gruppen"
    },
    "testDataImportHint": {
-      "message": "Gruppen und gespeicherte Werte aus einer JSON-Datei laden (ersetzt die aktuellen)"
+      "message": "Gruppen, gespeicherte Werte und Generatoren aus einer JSON-Datei laden (ersetzt die aktuellen)"
    },
    "testDataImported": {
       "message": "Aus der Datei importiert"
@@ -439,7 +625,7 @@
       "message": "Standardsatz wiederhergestellt"
    },
    "testDataResetHint": {
-      "message": "Alle Gruppen durch den Standardsatz ersetzen (gespeicherte Werte bleiben)"
+      "message": "Alle Gruppen durch den Standardsatz ersetzen (gespeicherte Werte und Generatoren bleiben)"
    },
    "testDataSectionName": {
       "message": "Untergruppe (optional)"

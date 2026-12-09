@@ -195,6 +195,30 @@
    "generateTextLine": {
       "message": "Ligne de texte"
    },
+   "generatorAdd": {
+      "message": "Ajouter un générateur"
+   },
+   "generatorMask": {
+      "message": "Masque"
+   },
+   "generatorName": {
+      "message": "Nom"
+   },
+   "generatorNameRequired": {
+      "message": "Saisissez un nom"
+   },
+   "generatorRegenerate": {
+      "message": "Générer à nouveau"
+   },
+   "generators": {
+      "message": "Générateurs"
+   },
+   "generatorsPageHint": {
+      "message": "Générateurs de l’onglet Utilitaires : à chaque ouverture du panneau, chacun donne une nouvelle valeur selon son masque. Les modifications sont enregistrées tout de suite. Faites glisser ⠿ pour changer l’ordre. Un générateur sans nom ou avec un masque erroné n’est pas affiché dans le panneau."
+   },
+   "generatorsSettings": {
+      "message": "Paramètres des générateurs"
+   },
    "gifSize": {
       "message": "Taille du GIF (mémorisée pour la prochaine fois)"
    },
@@ -203,6 +227,15 @@
    },
    "hexUp": {
       "message": "Augmenter"
+   },
+   "importPartGenerators": {
+      "message": "générateurs ($1)"
+   },
+   "importPartGroups": {
+      "message": "groupes ($1)"
+   },
+   "importPartSavedValues": {
+      "message": "valeurs enregistrées ($1)"
    },
    "insertBusy": {
       "message": "La valeur précédente est encore en cours de saisie : cliquez sur « Arrêter » ou Échap"
@@ -264,6 +297,162 @@
    "loremIpsum": {
       "message": "Lorem ipsum"
    },
+   "maskErrorEmpty": {
+      "message": "Accolades vides en position $1"
+   },
+   "maskErrorEmptyMask": {
+      "message": "Saisissez un masque"
+   },
+   "maskErrorNesting": {
+      "message": "Un groupe dans un groupe en position $1 : un seul niveau de groupes est permis"
+   },
+   "maskErrorRepeat": {
+      "message": "Répétition incorrecte « $1 » en position $2 : il faut un nombre de 1 à $3"
+   },
+   "maskErrorTooLong": {
+      "message": "Le résultat est trop long : $1 caractères (au maximum $2)"
+   },
+   "maskErrorUnclosed": {
+      "message": "L’accolade « { » en position $1 n’est pas fermée"
+   },
+   "maskErrorUnexpectedClose": {
+      "message": "« } » en position $1 n’a pas d’accolade ouvrante (pour l’afficher comme texte, écrivez \\})"
+   },
+   "maskErrorUnknown": {
+      "message": "Commande inconnue $1 en position $2"
+   },
+   "maskExampleCode": {
+      "message": "code : trois lettres, un tiret, quatre chiffres"
+   },
+   "maskExampleDate": {
+      "message": "date du jour"
+   },
+   "maskExampleEmail": {
+      "message": "e-mail qui ne peut pas exister : le domaine .test est réservé et ne reçoit jamais de courrier"
+   },
+   "maskExampleLogin": {
+      "message": "identifiant"
+   },
+   "maskExamplePhone": {
+      "message": "numéro de portable espagnol"
+   },
+   "maskHelpAlnum": {
+      "message": "lettre ou chiffre"
+   },
+   "maskHelpCapital": {
+      "message": "lettre majuscule A–Z"
+   },
+   "maskHelpColumnExample": {
+      "message": "Exemple"
+   },
+   "maskHelpColumnMask": {
+      "message": "Masque"
+   },
+   "maskHelpColumnMeaning": {
+      "message": "Ce que ça donne"
+   },
+   "maskHelpCommands": {
+      "message": "Caractères aléatoires"
+   },
+   "maskHelpDates": {
+      "message": "Date et heure"
+   },
+   "maskHelpDay": {
+      "message": "jour, 01–31"
+   },
+   "maskHelpDigit": {
+      "message": "chiffre 0–9"
+   },
+   "maskHelpEscapeBackslash": {
+      "message": "\\\\ affiche une barre oblique inverse ; devant tout autre caractère, \\ est affiché tel quel"
+   },
+   "maskHelpEscapeBrackets": {
+      "message": "\\{ et \\} affichent les accolades elles-mêmes, par exemple en JSON"
+   },
+   "maskHelpEscapeTitle": {
+      "message": "Accolades et barre oblique inverse comme texte"
+   },
+   "maskHelpExamples": {
+      "message": "Exemples"
+   },
+   "maskHelpGroup": {
+      "message": "groupe : des accolades contenant d’autres accolades ; tout son contenu est répété ensemble"
+   },
+   "maskHelpGroupColon": {
+      "message": "« : » dans un groupe est du texte, sauf s’il est suivi d’un nombre et de l’accolade fermante"
+   },
+   "maskHelpGroupText": {
+      "message": "un groupe peut contenir du texte : trois chiffres et un tiret, trois fois"
+   },
+   "maskHelpHours": {
+      "message": "heures, 00–23"
+   },
+   "maskHelpIntro": {
+      "message": "Le texte est affiché tel quel. Les commandes s’écrivent entre accolades { }. À chaque génération, les caractères aléatoires sont choisis de nouveau. Les exemples à droite ont été générés à partir de ces masques à l’ouverture de la page."
+   },
+   "maskHelpLetter": {
+      "message": "n’importe quelle lettre, majuscule ou minuscule"
+   },
+   "maskHelpMinutes": {
+      "message": "minutes, 00–59"
+   },
+   "maskHelpMonth": {
+      "message": "mois, 01–12"
+   },
+   "maskHelpRepeat": {
+      "message": "« :N » avant l’accolade fermante répète les accolades N fois (1–1000), chaque fois avec de nouveaux caractères aléatoires"
+   },
+   "maskHelpRepeatSeveral": {
+      "message": "tout le contenu des accolades est répété : deux majuscules et un chiffre, deux fois"
+   },
+   "maskHelpRepeatTitle": {
+      "message": "Répétition et groupes"
+   },
+   "maskHelpRules": {
+      "message": "Règles et erreurs fréquentes"
+   },
+   "maskHelpSeconds": {
+      "message": "secondes, 00–59"
+   },
+   "maskHelpSeveral": {
+      "message": "plusieurs commandes dans les mêmes accolades : ici deux majuscules et un chiffre"
+   },
+   "maskHelpSmall": {
+      "message": "lettre minuscule a–z"
+   },
+   "maskHelpTimestamp": {
+      "message": "temps Unix : secondes depuis le 01.01.1970 (UTC), 10 chiffres"
+   },
+   "maskHelpTitle": {
+      "message": "Comment écrire un masque"
+   },
+   "maskHelpYear2": {
+      "message": "année, deux chiffres"
+   },
+   "maskHelpYear4": {
+      "message": "année, quatre chiffres"
+   },
+   "maskRuleCase": {
+      "message": "La casse compte : {MM} est le mois, {mm} les minutes, {dd} est une erreur."
+   },
+   "maskRuleInvalid": {
+      "message": "Un générateur sans nom ou avec un masque erroné est enregistré, mais n’apparaît pas dans le panneau tant qu’il n’est pas corrigé."
+   },
+   "maskRuleLength": {
+      "message": "Le résultat fait au maximum 10000 caractères."
+   },
+   "maskRuleMix": {
+      "message": "Une date et des commandes ne peuvent pas être dans les mêmes accolades : au lieu de {DDA}, écrivez {DD}{A}."
+   },
+   "maskRuleNesting": {
+      "message": "Un groupe ne peut pas contenir un autre groupe : {{{A}}} est une erreur."
+   },
+   "maskRuleRepeat": {
+      "message": "La répétition est un nombre de 1 à 1000 : {A:0} et {A:x} sont des erreurs."
+   },
+   "maskRuleTime": {
+      "message": "La date et l’heure sont locales, au moment de la génération : à l’ouverture du panneau ou au clic sur ↻."
+   },
    "minutesShort": {
       "message": "min"
    },
@@ -272,6 +461,9 @@
    },
    "noSiteAccess": {
       "message": "Aucun accès aux sites. Cliquez à nouveau sur un bouton de capture et choisissez « Autoriser », ou dans chrome://extensions réglez l'accès aux sites sur « Sur tous les sites »."
+   },
+   "noValidGenerators": {
+      "message": "Aucun générateur valide configuré"
    },
    "notepad": {
       "message": "Bloc-notes"
@@ -394,19 +586,13 @@
       "message": "Importer"
    },
    "testDataImportConfirm": {
-      "message": "Remplacer tous les groupes par les $1 groupes du fichier ?"
-   },
-   "testDataImportConfirmBoth": {
-      "message": "Remplacer les groupes ($1) et les valeurs enregistrées ($2) par ceux du fichier ?"
-   },
-   "testDataImportConfirmSaved": {
-      "message": "Remplacer les valeurs enregistrées par les $1 valeurs du fichier ?"
+      "message": "Remplacer par les données du fichier : $1 ? Ce que le fichier ne contient pas reste tel quel."
    },
    "testDataImportFailed": {
       "message": "Le fichier ne contient aucun groupe de données de test"
    },
    "testDataImportHint": {
-      "message": "Charger les groupes et les valeurs enregistrées depuis un fichier JSON (remplace les actuels)"
+      "message": "Charger les groupes, les valeurs enregistrées et les générateurs depuis un fichier JSON (remplace les actuels)"
    },
    "testDataImported": {
       "message": "Importé depuis le fichier"
@@ -439,7 +625,7 @@
       "message": "Jeu par défaut restauré"
    },
    "testDataResetHint": {
-      "message": "Remplacer tous les groupes par le jeu par défaut (les valeurs enregistrées restent)"
+      "message": "Remplacer tous les groupes par le jeu par défaut (les valeurs enregistrées et les générateurs restent)"
    },
    "testDataSectionName": {
       "message": "Sous-groupe (facultatif)"
