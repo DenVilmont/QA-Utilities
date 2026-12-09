@@ -214,7 +214,7 @@
       "message": "Generators"
    },
    "generatorsPageHint": {
-      "message": "Generators of the Utils tab: every time the panel opens, each one gives a new value by its mask. Changes are saved at once. Drag ⠿ to reorder. A generator with an empty name or a wrong mask is not shown in the panel."
+      "message": "Generators of the Utils tab: ↻ gives a new value by the mask; copying a row that has no value yet generates it first. Changes are saved at once. Drag ⠿ to reorder. A generator with an empty name or a wrong mask is not shown in the panel."
    },
    "generatorsSettings": {
       "message": "Generator settings"
@@ -451,7 +451,7 @@
       "message": "The repeat is a number from 1 to 1000: {A:0} and {A:x} are errors."
    },
    "maskRuleTime": {
-      "message": "Date and time are local, of the moment the value is generated: when the panel opens or ↻ is clicked."
+      "message": "Date and time are local, of the moment the value is generated: when ↻ is clicked or a row without a value is copied."
    },
    "minutesShort": {
       "message": "min"

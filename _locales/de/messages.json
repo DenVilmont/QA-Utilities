@@ -214,7 +214,7 @@
       "message": "Generatoren"
    },
    "generatorsPageHint": {
-      "message": "Generatoren des Tabs „Dienstprogramme“: Bei jedem Öffnen des Panels liefert jeder einen neuen Wert nach seiner Maske. Änderungen werden sofort gespeichert. An ⠿ ziehen, um die Reihenfolge zu ändern. Ein Generator ohne Namen oder mit fehlerhafter Maske wird im Panel nicht angezeigt."
+      "message": "Generatoren des Tabs „Dienstprogramme“: ↻ liefert einen neuen Wert nach der Maske; beim Kopieren einer Zeile ohne Wert wird er zuerst generiert. Änderungen werden sofort gespeichert. An ⠿ ziehen, um die Reihenfolge zu ändern. Ein Generator ohne Namen oder mit fehlerhafter Maske wird im Panel nicht angezeigt."
    },
    "generatorsSettings": {
       "message": "Generator-Einstellungen"
@@ -451,7 +451,7 @@
       "message": "Die Wiederholung ist eine Zahl von 1 bis 1000: {A:0} und {A:x} sind Fehler."
    },
    "maskRuleTime": {
-      "message": "Datum und Uhrzeit sind lokal, zum Zeitpunkt der Generierung: beim Öffnen des Panels oder beim Klick auf ↻."
+      "message": "Datum und Uhrzeit sind lokal, zum Zeitpunkt der Generierung: beim Klick auf ↻ oder beim Kopieren einer Zeile ohne Wert."
    },
    "minutesShort": {
       "message": "Min."

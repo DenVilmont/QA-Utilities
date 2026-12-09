@@ -214,7 +214,7 @@
       "message": "Generatoare"
    },
    "generatorsPageHint": {
-      "message": "Generatoarele din fila Utilitare: de fiecare dată când se deschide panoul, fiecare dă o valoare nouă după masca sa. Modificările se salvează imediat. Trageți de ⠿ pentru a schimba ordinea. Un generator fără nume sau cu masca greșită nu apare în panou."
+      "message": "Generatoarele din fila Utilitare: ↻ dă o valoare nouă după mască; la copierea unui rând care încă nu are valoare, aceasta se generează mai întâi. Modificările se salvează imediat. Trageți de ⠿ pentru a schimba ordinea. Un generator fără nume sau cu masca greșită nu apare în panou."
    },
    "generatorsSettings": {
       "message": "Setări generatoare"
@@ -451,7 +451,7 @@
       "message": "Repetarea este un număr de la 1 la 1000: {A:0} și {A:x} sunt erori."
    },
    "maskRuleTime": {
-      "message": "Data și ora sunt locale, din momentul generării: la deschiderea panoului sau la clic pe ↻."
+      "message": "Data și ora sunt locale, din momentul generării: la clic pe ↻ sau la copierea unui rând fără valoare."
    },
    "minutesShort": {
       "message": "min"

@@ -214,7 +214,7 @@
       "message": "Generadores"
    },
    "generatorsPageHint": {
-      "message": "Generadores de la pestaña Utils: cada vez que se abre el panel, cada uno da un valor nuevo según su máscara. Los cambios se guardan al momento. Arrastra por ⠿ para cambiar el orden. Un generador sin nombre o con una máscara errónea no se muestra en el panel."
+      "message": "Generadores de la pestaña Utils: ↻ da un valor nuevo según la máscara; al copiar una fila que aún no tiene valor, primero se genera. Los cambios se guardan al momento. Arrastra por ⠿ para cambiar el orden. Un generador sin nombre o con una máscara errónea no se muestra en el panel."
    },
    "generatorsSettings": {
       "message": "Ajustes de generadores"
@@ -451,7 +451,7 @@
       "message": "La repetición es un número de 1 a 1000: {A:0} y {A:x} son errores."
    },
    "maskRuleTime": {
-      "message": "La fecha y la hora son locales, del momento en que se genera el valor: al abrir el panel o al pulsar ↻."
+      "message": "La fecha y la hora son locales, del momento en que se genera el valor: al pulsar ↻ o al copiar una fila sin valor."
    },
    "minutesShort": {
       "message": "min"

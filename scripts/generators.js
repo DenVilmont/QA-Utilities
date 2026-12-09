@@ -1,5 +1,5 @@
-// Generators: a name and a mask (scripts/mask.js). The Utilities tab shows a new value of each generator
-// every time the panel opens; the generators are edited on the test data page (pages/test-data.html).
+// Generators: a name and a mask (scripts/mask.js). The Utilities tab gives a value of each generator by the mask
+// when asked (scripts/generators-panel.js); the generators are edited on the test data page (pages/test-data.html).
 //
 //   generator {name, mask}
 //
