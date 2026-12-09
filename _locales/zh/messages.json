@@ -195,6 +195,30 @@
    "generateTextLine": {
       "message": "文本行"
    },
+   "generatorAdd": {
+      "message": "添加生成器"
+   },
+   "generatorMask": {
+      "message": "掩码"
+   },
+   "generatorName": {
+      "message": "名称"
+   },
+   "generatorNameRequired": {
+      "message": "请输入名称"
+   },
+   "generatorRegenerate": {
+      "message": "重新生成"
+   },
+   "generators": {
+      "message": "生成器"
+   },
+   "generatorsPageHint": {
+      "message": "“工具”选项卡的生成器：点击 ↻ 按掩码生成新值；复制尚无值的行时会先生成值。更改会立即保存。拖动 ⠿ 可调整顺序。名称为空或掩码有误的生成器不会显示在面板中。"
+   },
+   "generatorsSettings": {
+      "message": "生成器设置"
+   },
    "gifSize": {
       "message": "GIF 尺寸（下次会记住）"
    },
@@ -203,6 +227,15 @@
    },
    "hexUp": {
       "message": "增加"
+   },
+   "importPartGenerators": {
+      "message": "生成器（$1 个）"
+   },
+   "importPartGroups": {
+      "message": "分组（$1 个）"
+   },
+   "importPartSavedValues": {
+      "message": "已保存的值（$1 个）"
    },
    "insertBusy": {
       "message": "上一个值仍在键入中：请点击“停止”或按 Esc"
@@ -264,6 +297,162 @@
    "loremIpsum": {
       "message": "Lorem ipsum"
    },
+   "maskErrorEmpty": {
+      "message": "位置 $1 的括号为空"
+   },
+   "maskErrorEmptyMask": {
+      "message": "请输入掩码"
+   },
+   "maskErrorNesting": {
+      "message": "位置 $1 的组内又有组：只允许一层组"
+   },
+   "maskErrorRepeat": {
+      "message": "位置 $2 的重复次数“$1”有误：需要 1 到 $3 之间的数字"
+   },
+   "maskErrorTooLong": {
+      "message": "结果过长：$1 个字符（最多 $2 个）"
+   },
+   "maskErrorUnclosed": {
+      "message": "位置 $1 的括号“{”未闭合"
+   },
+   "maskErrorUnexpectedClose": {
+      "message": "位置 $1 的“}”没有对应的左括号（要作为文本输出，请写 \\}）"
+   },
+   "maskErrorUnknown": {
+      "message": "位置 $2 的未知命令 $1"
+   },
+   "maskExampleCode": {
+      "message": "代码：三个字母、一个连字符、四个数字"
+   },
+   "maskExampleDate": {
+      "message": "今天的日期"
+   },
+   "maskExampleEmail": {
+      "message": "不可能存在的邮箱：.test 域名为保留域名，永远不会收到邮件"
+   },
+   "maskExampleLogin": {
+      "message": "用户名"
+   },
+   "maskExamplePhone": {
+      "message": "西班牙手机号码"
+   },
+   "maskHelpAlnum": {
+      "message": "字母或数字"
+   },
+   "maskHelpCapital": {
+      "message": "大写字母 A–Z"
+   },
+   "maskHelpColumnExample": {
+      "message": "示例"
+   },
+   "maskHelpColumnMask": {
+      "message": "掩码"
+   },
+   "maskHelpColumnMeaning": {
+      "message": "含义"
+   },
+   "maskHelpCommands": {
+      "message": "随机字符"
+   },
+   "maskHelpDates": {
+      "message": "日期和时间"
+   },
+   "maskHelpDay": {
+      "message": "日，01–31"
+   },
+   "maskHelpDigit": {
+      "message": "数字 0–9"
+   },
+   "maskHelpEscapeBackslash": {
+      "message": "\\\\ 输出一个反斜杠；在其他字符前，\\ 按原样输出"
+   },
+   "maskHelpEscapeBrackets": {
+      "message": "\\{ 和 \\} 输出括号本身，例如用于 JSON"
+   },
+   "maskHelpEscapeTitle": {
+      "message": "将括号和反斜杠作为文本"
+   },
+   "maskHelpExamples": {
+      "message": "示例"
+   },
+   "maskHelpGroup": {
+      "message": "组：内部含有其他括号的括号；组内的所有内容一起重复"
+   },
+   "maskHelpGroupColon": {
+      "message": "组中的“:”是文本，除非其后紧跟数字和右括号"
+   },
+   "maskHelpGroupText": {
+      "message": "组中可以包含文本：三个数字和一个连字符，重复三次"
+   },
+   "maskHelpHours": {
+      "message": "小时，00–23"
+   },
+   "maskHelpIntro": {
+      "message": "文本按原样输出。命令写在花括号 { } 中。每次生成值时，随机字符都会重新选取。右侧的示例是在打开页面时按这些掩码生成的。"
+   },
+   "maskHelpLetter": {
+      "message": "任意字母，大写或小写"
+   },
+   "maskHelpMinutes": {
+      "message": "分钟，00–59"
+   },
+   "maskHelpMonth": {
+      "message": "月，01–12"
+   },
+   "maskHelpRepeat": {
+      "message": "右括号前的“:N”将括号内容重复 N 次（1–1000），每次都使用新的随机字符"
+   },
+   "maskHelpRepeatSeveral": {
+      "message": "重复括号中的全部内容：两个大写字母和一个数字，重复两次"
+   },
+   "maskHelpRepeatTitle": {
+      "message": "重复和组"
+   },
+   "maskHelpRules": {
+      "message": "规则和常见错误"
+   },
+   "maskHelpSeconds": {
+      "message": "秒，00–59"
+   },
+   "maskHelpSeveral": {
+      "message": "同一对括号中的多个命令：这里是两个大写字母和一个数字"
+   },
+   "maskHelpSmall": {
+      "message": "小写字母 a–z"
+   },
+   "maskHelpTimestamp": {
+      "message": "Unix 时间：自 1970-01-01 (UTC) 起的秒数，10 位数字"
+   },
+   "maskHelpTitle": {
+      "message": "如何编写掩码"
+   },
+   "maskHelpYear2": {
+      "message": "年，两位数"
+   },
+   "maskHelpYear4": {
+      "message": "年，四位数"
+   },
+   "maskRuleCase": {
+      "message": "区分大小写：{MM} 是月份，{mm} 是分钟，{dd} 是错误。"
+   },
+   "maskRuleInvalid": {
+      "message": "名称为空或掩码有误的生成器会被保存，但在修正之前不会显示在面板中。"
+   },
+   "maskRuleLength": {
+      "message": "结果最多 10000 个字符。"
+   },
+   "maskRuleMix": {
+      "message": "日期和命令不能写在同一对括号中：请把 {DDA} 写成 {DD}{A}。"
+   },
+   "maskRuleNesting": {
+      "message": "组中不能再包含组：{{{A}}} 是错误。"
+   },
+   "maskRuleRepeat": {
+      "message": "重复次数为 1 到 1000 的数字：{A:0} 和 {A:x} 是错误。"
+   },
+   "maskRuleTime": {
+      "message": "日期和时间为本地时间，取生成值的时刻：点击 ↻ 时或复制尚无值的行时。"
+   },
    "minutesShort": {
       "message": "分钟"
    },
@@ -272,6 +461,9 @@
    },
    "noSiteAccess": {
       "message": "没有访问网站的权限。请再次点击截图按钮并选择“允许”，或在 chrome://extensions 中将网站访问权限设为“在所有网站上”。"
+   },
+   "noValidGenerators": {
+      "message": "没有已配置的有效生成器"
    },
    "notepad": {
       "message": "记事本"
@@ -394,19 +586,13 @@
       "message": "导入"
    },
    "testDataImportConfirm": {
-      "message": "用文件中的 $1 个分组替换所有分组？"
-   },
-   "testDataImportConfirmBoth": {
-      "message": "用文件中的内容替换分组（$1 个）和已保存的值（$2 个）？"
-   },
-   "testDataImportConfirmSaved": {
-      "message": "用文件中的 $1 个值替换已保存的值？"
+      "message": "用文件中的数据替换：$1？文件中没有的部分保持不变。"
    },
    "testDataImportFailed": {
       "message": "文件中没有测试数据分组"
    },
    "testDataImportHint": {
-      "message": "从 JSON 文件加载分组和已保存的值（替换当前内容）"
+      "message": "从 JSON 文件加载分组、已保存的值和生成器（替换当前内容）"
    },
    "testDataImported": {
       "message": "已从文件导入"
@@ -439,7 +625,7 @@
       "message": "已恢复默认数据集"
    },
    "testDataResetHint": {
-      "message": "用默认数据集替换所有分组（已保存的值保持不变）"
+      "message": "用默认数据集替换所有分组（已保存的值和生成器保持不变）"
    },
    "testDataSectionName": {
       "message": "子分组（可选）"

@@ -195,6 +195,30 @@
    "generateTextLine": {
       "message": "Linie de text"
    },
+   "generatorAdd": {
+      "message": "Adaugă generator"
+   },
+   "generatorMask": {
+      "message": "Mască"
+   },
+   "generatorName": {
+      "message": "Nume"
+   },
+   "generatorNameRequired": {
+      "message": "Introduceți un nume"
+   },
+   "generatorRegenerate": {
+      "message": "Generează din nou"
+   },
+   "generators": {
+      "message": "Generatoare"
+   },
+   "generatorsPageHint": {
+      "message": "Generatoarele din fila Utilitare: ↻ dă o valoare nouă după mască; la copierea unui rând care încă nu are valoare, aceasta se generează mai întâi. Modificările se salvează imediat. Trageți de ⠿ pentru a schimba ordinea. Un generator fără nume sau cu masca greșită nu apare în panou."
+   },
+   "generatorsSettings": {
+      "message": "Setări generatoare"
+   },
    "gifSize": {
       "message": "Dimensiunea GIF-ului (se reține pentru data viitoare)"
    },
@@ -203,6 +227,15 @@
    },
    "hexUp": {
       "message": "Crește"
+   },
+   "importPartGenerators": {
+      "message": "generatoare ($1)"
+   },
+   "importPartGroups": {
+      "message": "grupuri ($1)"
+   },
+   "importPartSavedValues": {
+      "message": "valori salvate ($1)"
    },
    "insertBusy": {
       "message": "Valoarea anterioară încă se tastează: apăsați „Oprește” sau Esc"
@@ -264,6 +297,162 @@
    "loremIpsum": {
       "message": "Lorem ipsum"
    },
+   "maskErrorEmpty": {
+      "message": "Acolade goale la poziția $1"
+   },
+   "maskErrorEmptyMask": {
+      "message": "Introduceți o mască"
+   },
+   "maskErrorNesting": {
+      "message": "Grup în grup la poziția $1: este permis un singur nivel de grupuri"
+   },
+   "maskErrorRepeat": {
+      "message": "Repetare greșită „$1” la poziția $2: este nevoie de un număr de la 1 la $3"
+   },
+   "maskErrorTooLong": {
+      "message": "Rezultatul este prea lung: $1 caractere (cel mult $2)"
+   },
+   "maskErrorUnclosed": {
+      "message": "Acolada „{” de la poziția $1 nu este închisă"
+   },
+   "maskErrorUnexpectedClose": {
+      "message": "„}” de la poziția $1 nu are acoladă de deschidere (pentru a o afișa ca text, scrieți \\})"
+   },
+   "maskErrorUnknown": {
+      "message": "Comandă necunoscută $1 la poziția $2"
+   },
+   "maskExampleCode": {
+      "message": "cod: trei litere, o cratimă, patru cifre"
+   },
+   "maskExampleDate": {
+      "message": "data de azi"
+   },
+   "maskExampleEmail": {
+      "message": "e-mail care nu poate exista: domeniul .test este rezervat și nu primește niciodată mesaje"
+   },
+   "maskExampleLogin": {
+      "message": "nume de utilizator"
+   },
+   "maskExamplePhone": {
+      "message": "număr de mobil spaniol"
+   },
+   "maskHelpAlnum": {
+      "message": "literă sau cifră"
+   },
+   "maskHelpCapital": {
+      "message": "literă mare A–Z"
+   },
+   "maskHelpColumnExample": {
+      "message": "Exemplu"
+   },
+   "maskHelpColumnMask": {
+      "message": "Mască"
+   },
+   "maskHelpColumnMeaning": {
+      "message": "Ce dă"
+   },
+   "maskHelpCommands": {
+      "message": "Caractere aleatorii"
+   },
+   "maskHelpDates": {
+      "message": "Data și ora"
+   },
+   "maskHelpDay": {
+      "message": "ziua, 01–31"
+   },
+   "maskHelpDigit": {
+      "message": "cifră 0–9"
+   },
+   "maskHelpEscapeBackslash": {
+      "message": "\\\\ afișează o bară inversă; înaintea oricărui alt caracter, \\ se afișează așa cum este"
+   },
+   "maskHelpEscapeBrackets": {
+      "message": "\\{ și \\} afișează acoladele însele, de exemplu în JSON"
+   },
+   "maskHelpEscapeTitle": {
+      "message": "Acolade și bară inversă ca text"
+   },
+   "maskHelpExamples": {
+      "message": "Exemple"
+   },
+   "maskHelpGroup": {
+      "message": "grup: acolade cu alte acolade înăuntru; tot ce conține se repetă împreună"
+   },
+   "maskHelpGroupColon": {
+      "message": "„:” într-un grup este text, dacă după el nu urmează un număr și acolada de închidere"
+   },
+   "maskHelpGroupText": {
+      "message": "un grup poate conține text: trei cifre și o cratimă, de trei ori"
+   },
+   "maskHelpHours": {
+      "message": "ore, 00–23"
+   },
+   "maskHelpIntro": {
+      "message": "Textul se afișează așa cum este. Comenzile se scriu între acolade { }. La fiecare generare, caracterele aleatorii se aleg din nou. Exemplele din dreapta au fost generate din aceste măști la deschiderea paginii."
+   },
+   "maskHelpLetter": {
+      "message": "orice literă, mare sau mică"
+   },
+   "maskHelpMinutes": {
+      "message": "minute, 00–59"
+   },
+   "maskHelpMonth": {
+      "message": "luna, 01–12"
+   },
+   "maskHelpRepeat": {
+      "message": "„:N” înainte de acolada de închidere repetă acoladele de N ori (1–1000), de fiecare dată cu caractere aleatorii noi"
+   },
+   "maskHelpRepeatSeveral": {
+      "message": "se repetă tot conținutul acoladelor: două litere mari și o cifră, de două ori"
+   },
+   "maskHelpRepeatTitle": {
+      "message": "Repetare și grupuri"
+   },
+   "maskHelpRules": {
+      "message": "Reguli și greșeli frecvente"
+   },
+   "maskHelpSeconds": {
+      "message": "secunde, 00–59"
+   },
+   "maskHelpSeveral": {
+      "message": "mai multe comenzi în aceleași acolade: aici două litere mari și o cifră"
+   },
+   "maskHelpSmall": {
+      "message": "literă mică a–z"
+   },
+   "maskHelpTimestamp": {
+      "message": "timp Unix: secunde de la 01.01.1970 (UTC), 10 cifre"
+   },
+   "maskHelpTitle": {
+      "message": "Cum se scrie o mască"
+   },
+   "maskHelpYear2": {
+      "message": "anul, două cifre"
+   },
+   "maskHelpYear4": {
+      "message": "anul, patru cifre"
+   },
+   "maskRuleCase": {
+      "message": "Contează literele mari și mici: {MM} este luna, {mm} minutele, {dd} este o eroare."
+   },
+   "maskRuleInvalid": {
+      "message": "Un generator fără nume sau cu masca greșită se salvează, dar nu apare în panou până nu este corectat."
+   },
+   "maskRuleLength": {
+      "message": "Rezultatul are cel mult 10000 de caractere."
+   },
+   "maskRuleMix": {
+      "message": "O dată și comenzi nu pot sta în aceleași acolade: în loc de {DDA} scrieți {DD}{A}."
+   },
+   "maskRuleNesting": {
+      "message": "Un grup nu poate conține alt grup: {{{A}}} este o eroare."
+   },
+   "maskRuleRepeat": {
+      "message": "Repetarea este un număr de la 1 la 1000: {A:0} și {A:x} sunt erori."
+   },
+   "maskRuleTime": {
+      "message": "Data și ora sunt locale, din momentul generării: la clic pe ↻ sau la copierea unui rând fără valoare."
+   },
    "minutesShort": {
       "message": "min"
    },
@@ -272,6 +461,9 @@
    },
    "noSiteAccess": {
       "message": "Nu există acces la site-uri. Apăsați din nou un buton de captură și alegeți „Permiteți” sau în chrome://extensions setați Accesul la site-uri → „Pe toate site-urile”."
+   },
+   "noValidGenerators": {
+      "message": "Nu există generatoare valide configurate"
    },
    "notepad": {
       "message": "Blocnotes"
@@ -394,19 +586,13 @@
       "message": "Importă"
    },
    "testDataImportConfirm": {
-      "message": "Înlocuiți toate grupurile cu cele $1 grupuri din fișier?"
-   },
-   "testDataImportConfirmBoth": {
-      "message": "Înlocuiți grupurile ($1) și valorile salvate ($2) cu cele din fișier?"
-   },
-   "testDataImportConfirmSaved": {
-      "message": "Înlocuiți valorile salvate cu cele $1 valori din fișier?"
+      "message": "Înlocuiți cu datele din fișier: $1? Ce nu există în fișier rămâne neschimbat."
    },
    "testDataImportFailed": {
       "message": "Fișierul nu conține grupuri de date de test"
    },
    "testDataImportHint": {
-      "message": "Încarcă grupuri și valori salvate dintr-un fișier JSON (le înlocuiește pe cele actuale)"
+      "message": "Încarcă grupuri, valori salvate și generatoare dintr-un fișier JSON (le înlocuiește pe cele actuale)"
    },
    "testDataImported": {
       "message": "Importat din fișier"
@@ -439,7 +625,7 @@
       "message": "Setul implicit a fost restabilit"
    },
    "testDataResetHint": {
-      "message": "Înlocuiește toate grupurile cu setul implicit (valorile salvate rămân)"
+      "message": "Înlocuiește toate grupurile cu setul implicit (valorile salvate și generatoarele rămân)"
    },
    "testDataSectionName": {
       "message": "Subgrup (opțional)"

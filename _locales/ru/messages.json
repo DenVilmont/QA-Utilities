@@ -195,6 +195,30 @@
    "generateTextLine": {
       "message": "Строка текста"
    },
+   "generatorAdd": {
+      "message": "Добавить генератор"
+   },
+   "generatorMask": {
+      "message": "Маска"
+   },
+   "generatorName": {
+      "message": "Название"
+   },
+   "generatorNameRequired": {
+      "message": "Введите название"
+   },
+   "generatorRegenerate": {
+      "message": "Сгенерировать заново"
+   },
+   "generators": {
+      "message": "Генераторы"
+   },
+   "generatorsPageHint": {
+      "message": "Генераторы вкладки «Утилиты»: ↻ выдаёт новое значение по маске; при копировании строки без значения оно сначала генерируется. Изменения сохраняются сразу. Перетаскивайте за ⠿, чтобы менять порядок. Генератор с пустым названием или ошибкой в маске в панели не показывается."
+   },
+   "generatorsSettings": {
+      "message": "Настройки генераторов"
+   },
    "gifSize": {
       "message": "Размер GIF (запоминается на будущее)"
    },
@@ -203,6 +227,15 @@
    },
    "hexUp": {
       "message": "Увеличить"
+   },
+   "importPartGenerators": {
+      "message": "генераторы ($1)"
+   },
+   "importPartGroups": {
+      "message": "группы ($1)"
+   },
+   "importPartSavedValues": {
+      "message": "сохранённые значения ($1)"
    },
    "insertBusy": {
       "message": "Ещё печатается предыдущее значение: нажмите «Стоп» или Esc"
@@ -264,6 +297,162 @@
    "loremIpsum": {
       "message": "Lorem ipsum"
    },
+   "maskErrorEmpty": {
+      "message": "Пустые скобки в позиции $1"
+   },
+   "maskErrorEmptyMask": {
+      "message": "Введите маску"
+   },
+   "maskErrorNesting": {
+      "message": "Группа внутри группы в позиции $1: допускается только один уровень групп"
+   },
+   "maskErrorRepeat": {
+      "message": "Неверный повтор «$1» в позиции $2: нужно число от 1 до $3"
+   },
+   "maskErrorTooLong": {
+      "message": "Слишком длинный результат: $1 символов (не больше $2)"
+   },
+   "maskErrorUnclosed": {
+      "message": "Скобка «{» в позиции $1 не закрыта"
+   },
+   "maskErrorUnexpectedClose": {
+      "message": "«}» в позиции $1 без открывающей скобки (чтобы вывести её как текст, напишите \\})"
+   },
+   "maskErrorUnknown": {
+      "message": "Неизвестная команда $1 в позиции $2"
+   },
+   "maskExampleCode": {
+      "message": "код: три буквы, дефис, четыре цифры"
+   },
+   "maskExampleDate": {
+      "message": "сегодняшняя дата"
+   },
+   "maskExampleEmail": {
+      "message": "несуществующая почта: домен .test зарезервирован и никогда не принимает письма"
+   },
+   "maskExampleLogin": {
+      "message": "логин"
+   },
+   "maskExamplePhone": {
+      "message": "испанский мобильный номер"
+   },
+   "maskHelpAlnum": {
+      "message": "буква или цифра"
+   },
+   "maskHelpCapital": {
+      "message": "заглавная буква A–Z"
+   },
+   "maskHelpColumnExample": {
+      "message": "Пример"
+   },
+   "maskHelpColumnMask": {
+      "message": "Маска"
+   },
+   "maskHelpColumnMeaning": {
+      "message": "Что даёт"
+   },
+   "maskHelpCommands": {
+      "message": "Случайные символы"
+   },
+   "maskHelpDates": {
+      "message": "Дата и время"
+   },
+   "maskHelpDay": {
+      "message": "день, 01–31"
+   },
+   "maskHelpDigit": {
+      "message": "цифра 0–9"
+   },
+   "maskHelpEscapeBackslash": {
+      "message": "\\\\ выводит обратную косую; перед другими символами \\ выводится как есть"
+   },
+   "maskHelpEscapeBrackets": {
+      "message": "\\{ и \\} выводят сами скобки, например в JSON"
+   },
+   "maskHelpEscapeTitle": {
+      "message": "Скобки и обратная косая как текст"
+   },
+   "maskHelpExamples": {
+      "message": "Примеры"
+   },
+   "maskHelpGroup": {
+      "message": "группа: скобки, внутри которых другие скобки; всё в ней повторяется вместе"
+   },
+   "maskHelpGroupColon": {
+      "message": "«:» в группе — это текст, если за ним не идут число и закрывающая скобка"
+   },
+   "maskHelpGroupText": {
+      "message": "в группе может быть текст: три цифры и дефис, три раза"
+   },
+   "maskHelpHours": {
+      "message": "часы, 00–23"
+   },
+   "maskHelpIntro": {
+      "message": "Текст выводится как есть. Команды пишутся в фигурных скобках { }. При каждой генерации случайные символы выбираются заново. Примеры справа сгенерированы по этим маскам при открытии страницы."
+   },
+   "maskHelpLetter": {
+      "message": "любая буква, заглавная или строчная"
+   },
+   "maskHelpMinutes": {
+      "message": "минуты, 00–59"
+   },
+   "maskHelpMonth": {
+      "message": "месяц, 01–12"
+   },
+   "maskHelpRepeat": {
+      "message": "«:N» перед закрывающей скобкой повторяет скобки N раз (1–1000), каждый раз с новыми случайными символами"
+   },
+   "maskHelpRepeatSeveral": {
+      "message": "повторяется всё содержимое скобок: две заглавные буквы и цифра, дважды"
+   },
+   "maskHelpRepeatTitle": {
+      "message": "Повтор и группы"
+   },
+   "maskHelpRules": {
+      "message": "Правила и частые ошибки"
+   },
+   "maskHelpSeconds": {
+      "message": "секунды, 00–59"
+   },
+   "maskHelpSeveral": {
+      "message": "несколько команд в одних скобках: здесь две заглавные буквы и цифра"
+   },
+   "maskHelpSmall": {
+      "message": "строчная буква a–z"
+   },
+   "maskHelpTimestamp": {
+      "message": "Unix-время: секунды с 01.01.1970 (UTC), 10 цифр"
+   },
+   "maskHelpTitle": {
+      "message": "Как писать маску"
+   },
+   "maskHelpYear2": {
+      "message": "год, две цифры"
+   },
+   "maskHelpYear4": {
+      "message": "год, четыре цифры"
+   },
+   "maskRuleCase": {
+      "message": "Регистр важен: {MM} — месяц, {mm} — минуты, {dd} — ошибка."
+   },
+   "maskRuleInvalid": {
+      "message": "Генератор с пустым названием или ошибкой в маске сохраняется, но в панели не показывается, пока его не исправят."
+   },
+   "maskRuleLength": {
+      "message": "Результат — не длиннее 10000 символов."
+   },
+   "maskRuleMix": {
+      "message": "Дату и команды нельзя писать в одних скобках: вместо {DDA} пишите {DD}{A}."
+   },
+   "maskRuleNesting": {
+      "message": "Группа не может содержать другую группу: {{{A}}} — ошибка."
+   },
+   "maskRuleRepeat": {
+      "message": "Повтор — число от 1 до 1000: {A:0} и {A:x} — ошибки."
+   },
+   "maskRuleTime": {
+      "message": "Дата и время местные, на момент генерации: при нажатии ↻ или копировании строки без значения."
+   },
    "minutesShort": {
       "message": "мин"
    },
@@ -272,6 +461,9 @@
    },
    "noSiteAccess": {
       "message": "Нет доступа к сайтам. Нажмите кнопку снимка ещё раз и выберите «Разрешить» или в chrome://extensions поставьте Доступ к сайтам → «На всех сайтах»."
+   },
+   "noValidGenerators": {
+      "message": "Нет настроенных рабочих генераторов"
    },
    "notepad": {
       "message": "Блокнот"
@@ -394,19 +586,13 @@
       "message": "Импорт"
    },
    "testDataImportConfirm": {
-      "message": "Заменить все группы на группы из файла ($1 шт.)?"
-   },
-   "testDataImportConfirmBoth": {
-      "message": "Заменить группы ($1 шт.) и сохранённые значения ($2 шт.) на те, что в файле?"
-   },
-   "testDataImportConfirmSaved": {
-      "message": "Заменить сохранённые значения на значения из файла ($1 шт.)?"
+      "message": "Заменить данными из файла: $1? То, чего нет в файле, не изменится."
    },
    "testDataImportFailed": {
       "message": "В файле нет групп тестовых данных"
    },
    "testDataImportHint": {
-      "message": "Загрузить группы и сохранённые значения из JSON-файла (заменяет текущие)"
+      "message": "Загрузить группы, сохранённые значения и генераторы из JSON-файла (заменяет текущие)"
    },
    "testDataImported": {
       "message": "Загружено из файла"
@@ -439,7 +625,7 @@
       "message": "Стандартный набор восстановлен"
    },
    "testDataResetHint": {
-      "message": "Заменить все группы стандартным набором (сохранённые значения не меняются)"
+      "message": "Заменить все группы стандартным набором (сохранённые значения и генераторы не меняются)"
    },
    "testDataSectionName": {
       "message": "Подгруппа (необязательно)"

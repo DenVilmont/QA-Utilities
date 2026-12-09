@@ -1,10 +1,10 @@
-// Test data page: edit the groups shown at the bottom of the Utilities tab and the saved values of the Notes tab.
-// Opened by the gear buttons of the "Test data" and "Saved values" cards (scripts/settings-link.js):
-// the address ends with #groups or #saved-values. Every change is saved at once to localStorage;
+// Test data page: edit the groups and the generators of the Utilities tab and the saved values of the Notes tab.
+// Opened by the gear buttons of the "Test data", "Generators" and "Saved values" cards (scripts/settings-link.js):
+// the address ends with #groups, #generators or #saved-values. Every change is saved at once to localStorage;
 // the side panel gets a "storage" event and shows the new data.
 //
-// Left: the list of groups, under the line "Saved values". Right: the chosen group (its subgroups and values)
-// or the saved values (one list, no subgroups, no labels).
+// Left: the list of groups, under the line "Saved values" and "Generators". Right: the chosen group (its subgroups
+// and values), the saved values (one list, no subgroups, no labels) or the generators (scripts/generators-editor.js).
 // Groups, subgroups and values are reordered by dragging. A value or a subgroup can also be dropped
 // on another group in the left list to move it there.
 
@@ -13,17 +13,22 @@ import {showMessage} from './notify.js';
 import {getSavedValues, normalizeSavedValue, normalizeSavedValues, setSavedValues} from './storage.js';
 import {EXPORT_FILE_NAME, createExportText, getGroupTitle, loadGroups, parseImportText, resetGroups, saveGroups} from './test-data.js';
 import {createValueDisplay, hasInvisibleCharacters} from './value-row.js';
+import {
+  beginDrag, createDeleteButton, createDragHandle, endDrag, handleHandlePointerDown, isAfter, moveInList,
+  resetDraggableRows, showDropMark
+} from './settings-ui.js';
+import {SETTINGS_SECTIONS} from './settings-link.js';
+import * as generatorsEditor from './generators-editor.js';
 
-// The end of the page address: which part is open (see scripts/settings-link.js).
-const SAVED_VALUES_HASH = 'saved-values';
-const GROUPS_HASH = 'groups';
+// What is shown on the right; also the end of the page address (see scripts/settings-link.js).
+const VIEWS = SETTINGS_SECTIONS;
 
 const elements = {};
 let groups = [];
 // Index of the group shown on the right, -1 = none.
 let selectedGroup = -1;
-// The saved values are shown on the right instead of a group.
-let isSavedValuesSelected = false;
+// VIEWS.groups (the chosen group), VIEWS.savedValues or VIEWS.generators.
+let view = VIEWS.groups;
 // Saved values as they are being edited (may have empty or repeated rows; only clean values are stored).
 let savedValues = [];
 // What is being dragged: {type: 'group' | 'section' | 'value' | 'saved', group, section, value} (indexes).
@@ -38,7 +43,8 @@ async function initPage() {
     'groupList', 'addGroupForm', 'newGroupName', 'noGroupMessage', 'groupEditor', 'groupNameInput',
     'deleteGroupButton', 'sectionList', 'addSectionButton', 'importButton', 'exportButton', 'resetButton',
     'importFileInput', 'savedValuesItem', 'savedValuesCount', 'savedValuesEditor', 'savedValueList',
-    'addSavedValueButton'
+    'addSavedValueButton', 'generatorsItem', 'generatorsCount', 'generatorsEditor', 'generatorList',
+    'addGeneratorButton', 'generatorsHelp'
   ].forEach(id => {
     elements[id] = document.getElementById(id);
   });
@@ -47,25 +53,35 @@ async function initPage() {
   groups = loadGroups();
   selectedGroup = groups.length > 0 ? 0 : -1;
   savedValues = normalizeSavedValues(getSavedValues());
-  isSavedValuesSelected = location.hash === `#${SAVED_VALUES_HASH}`;
+  generatorsEditor.initGeneratorsEditor({
+    list: elements.generatorList,
+    addButton: elements.addGeneratorButton,
+    help: elements.generatorsHelp,
+    onChange: renderGeneratorsItem
+  });
+  view = getViewFromHash();
   bindEvents();
   render();
 }
 
+function getViewFromHash() {
+  const hashView = location.hash.slice(1);
+  return Object.values(VIEWS).includes(hashView) ? hashView : VIEWS.groups;
+}
 
-// The gear of the other card was clicked while this page is open: only the "#..." changes.
+// The gear of another card was clicked while this page is open: only the "#..." changes.
 function handleHashChange() {
-  const wantsSavedValues = location.hash === `#${SAVED_VALUES_HASH}`;
+  const hashView = getViewFromHash();
 
-  if (wantsSavedValues !== isSavedValuesSelected) {
-    isSavedValuesSelected = wantsSavedValues;
+  if (hashView !== view) {
+    view = hashView;
     render();
   }
 }
 
 // The address shows what is open, so the next gear click (another "#...") is noticed by handleHashChange.
 function updateHash() {
-  const hash = `#${isSavedValuesSelected ? SAVED_VALUES_HASH : GROUPS_HASH}`;
+  const hash = `#${view}`;
 
   if (location.hash !== hash) {
     history.replaceState(null, '', hash);
@@ -84,13 +100,8 @@ function bindEvents() {
   elements.importFileInput.addEventListener('change', () => void importFile());
   elements.exportButton.addEventListener('click', exportFile);
   elements.resetButton.addEventListener('click', resetToDefaults);
-  elements.savedValuesItem.addEventListener('click', selectSavedValues);
-  elements.savedValuesItem.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      selectSavedValues();
-    }
-  });
+  bindViewItem(elements.savedValuesItem, VIEWS.savedValues);
+  bindViewItem(elements.generatorsItem, VIEWS.generators);
   elements.addSavedValueButton.addEventListener('click', addSavedValue);
   elements.savedValueList.addEventListener('input', handleSavedValueInput);
   elements.savedValueList.addEventListener('click', handleSavedValueListClick);
@@ -130,7 +141,7 @@ function saveSavedValues() {
 }
 
 function getSelectedGroup() {
-  return isSavedValuesSelected ? null : groups[selectedGroup] ?? null;
+  return view === VIEWS.groups ? groups[selectedGroup] ?? null : null;
 }
 
 // Values the panel shows: an empty value is a row that was added and not filled yet.
@@ -143,8 +154,10 @@ function countValues(group) {
 function render() {
   renderGroupList();
   renderSavedValuesItem();
+  renderGeneratorsItem();
   renderGroupEditor();
   renderSavedValuesEditor();
+  renderGeneratorsEditor();
   applyTranslations();
   updateHash();
 }
@@ -152,7 +165,7 @@ function render() {
 function renderGroupList() {
   const items = groups.map((group, index) => {
     const item = document.createElement('div');
-    item.className = index === selectedGroup && !isSavedValuesSelected ? 'group-item selected' : 'group-item';
+    item.className = index === selectedGroup && view === VIEWS.groups ? 'group-item selected' : 'group-item';
     item.draggable = true;
     item.setAttribute('role', 'listitem');
     item.setAttribute('data-group-index', String(index));
@@ -174,13 +187,27 @@ function renderGroupList() {
 }
 
 function renderSavedValuesItem() {
-  elements.savedValuesItem.classList.toggle('selected', isSavedValuesSelected);
+  elements.savedValuesItem.classList.toggle('selected', view === VIEWS.savedValues);
   elements.savedValuesCount.textContent = String(normalizeSavedValues(savedValues).length);
+}
+
+// The number: generators the side panel shows (with a name and a correct mask).
+function renderGeneratorsItem() {
+  elements.generatorsItem.classList.toggle('selected', view === VIEWS.generators);
+  elements.generatorsCount.textContent = String(generatorsEditor.countValidGenerators());
+}
+
+function renderGeneratorsEditor() {
+  elements.generatorsEditor.hidden = view !== VIEWS.generators;
+
+  if (view === VIEWS.generators) {
+    generatorsEditor.renderGeneratorsEditor();
+  }
 }
 
 function renderGroupEditor() {
   const group = getSelectedGroup();
-  elements.noGroupMessage.hidden = group !== null || isSavedValuesSelected;
+  elements.noGroupMessage.hidden = group !== null || view !== VIEWS.groups;
   elements.groupEditor.hidden = group === null;
 
   if (!group) {
@@ -194,26 +221,6 @@ function renderGroupEditor() {
 
   elements.sectionList.replaceChildren(...group.sections.map(createSectionCard));
   elements.sectionList.querySelectorAll('textarea').forEach(fitTextareaHeight);
-}
-
-function createDragHandle() {
-  const handle = document.createElement('span');
-  handle.className = 'drag-handle';
-  handle.setAttribute('data-i18n-title', 'testDataDragHint');
-  handle.setAttribute('aria-hidden', 'true');
-  handle.textContent = '\u283F';
-  return handle;
-}
-
-function createIconButton(action, titleKey) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'icon-button danger';
-  button.setAttribute('data-action', action);
-  button.setAttribute('data-i18n-title', titleKey);
-  button.setAttribute('data-i18n-aria-label', titleKey);
-  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  return button;
 }
 
 function createSectionCard(section, sectionIndex) {
@@ -231,7 +238,7 @@ function createSectionCard(section, sectionIndex) {
   nameInput.value = section.name;
   nameInput.setAttribute('data-i18n-placeholder', 'testDataSectionName');
 
-  header.append(createDragHandle(), nameInput, createIconButton('delete-section', 'testDataDeleteSection'));
+  header.append(createDragHandle(), nameInput, createDeleteButton('delete-section', 'testDataDeleteSection'));
 
   const valueList = document.createElement('div');
   valueList.className = 'value-list';
@@ -276,7 +283,7 @@ function createValueRow(item, valueIndex) {
   valueCell.append(valueInput, preview);
   renderValuePreview(preview, item.value);
 
-  row.append(createDragHandle(), labelInput, valueCell, createIconButton('delete-value', 'delete'));
+  row.append(createDragHandle(), labelInput, valueCell, createDeleteButton('delete-value', 'delete'));
   return row;
 }
 
@@ -297,13 +304,24 @@ function fitTextareaHeight(textarea) {
 
 function selectGroup(index) {
   selectedGroup = index;
-  isSavedValuesSelected = false;
+  view = VIEWS.groups;
   render();
 }
 
-function selectSavedValues() {
-  isSavedValuesSelected = true;
+function selectView(nextView) {
+  view = nextView;
   render();
+}
+
+// "Saved values" and "Generators" in the left list: a click or Enter / Space opens them on the right.
+function bindViewItem(item, itemView) {
+  item.addEventListener('click', () => selectView(itemView));
+  item.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      selectView(itemView);
+    }
+  });
 }
 
 function handleGroupListClick(event) {
@@ -467,27 +485,9 @@ function handleSectionListClick(event) {
 
 // ---------- Dragging ----------
 
-// Rows with text fields can be dragged only by the handle: if the whole row were draggable,
-// selecting text in a field with the mouse would start dragging the row.
-function handleHandlePointerDown(event) {
-  const handle = event.target.closest('.drag-handle');
-
-  if (handle) {
-    handle.closest('.value-row, .section-card').draggable = true;
-  }
-}
-
-function resetDraggableRows() {
-  document.querySelectorAll('.value-row[draggable="true"], .section-card[draggable="true"]').forEach(element => {
-    element.draggable = false;
-  });
-}
-
 function startDrag(event, element, dragInfo) {
   drag = dragInfo;
-  event.dataTransfer.effectAllowed = 'move';
-  event.dataTransfer.setData('text/plain', '');
-  element.classList.add('dragging');
+  beginDrag(event, element);
 }
 
 function handleGroupDragStart(event) {
@@ -509,23 +509,9 @@ function handleSectionListDragStart(event) {
   }
 }
 
-function clearDropMarks() {
-  document.querySelectorAll('.drop-before, .drop-after, .drop-into').forEach(element => {
-    element.classList.remove('drop-before', 'drop-after', 'drop-into');
-  });
-}
-
 function handleDragEnd() {
-  clearDropMarks();
-  document.querySelectorAll('.dragging').forEach(element => element.classList.remove('dragging'));
-  resetDraggableRows();
+  endDrag();
   drag = null;
-}
-
-// true if the pointer is in the lower half of the element: drop after it.
-function isAfter(event, element) {
-  const rect = element.getBoundingClientRect();
-  return event.clientY > rect.top + rect.height / 2;
 }
 
 // Where a dragged element would go: {target element, mark class, index to insert at...}; null = cannot drop here.
@@ -586,30 +572,12 @@ function getSectionListDrop(event) {
   return null;
 }
 
-function showDropMark(event, dropTarget) {
-  clearDropMarks();
-
-  if (!dropTarget) {
-    return;
-  }
-
-  event.preventDefault();
-  event.dataTransfer.dropEffect = 'move';
-  dropTarget.element.classList.add(dropTarget.mark);
-}
-
 function handleGroupListDragOver(event) {
   showDropMark(event, getGroupListDrop(event));
 }
 
 function handleSectionListDragOver(event) {
   showDropMark(event, getSectionListDrop(event));
-}
-
-// Moves list[from] so that it ends up where index "to" pointed before the move.
-function moveInList(list, from, to) {
-  const [item] = list.splice(from, 1);
-  list.splice(to > from ? to - 1 : to, 0, item);
 }
 
 function handleGroupListDrop(event) {
@@ -715,24 +683,29 @@ async function importFile() {
     saveSavedValues();
   }
 
+  if (imported.generators) {
+    generatorsEditor.replaceGenerators(imported.generators);
+  }
+
   render();
   showMessage(t('testDataImported'));
 }
 
-function getImportQuestion({groups: importedGroups, savedValues: importedValues}) {
-  if (importedGroups && importedValues) {
-    return t('testDataImportConfirmBoth')
-      .replace('$1', String(importedGroups.length))
-      .replace('$2', String(importedValues.length));
-  }
+// "Replace with the data from the file: groups (12), generators (3)?" - only the parts the file has.
+function getImportQuestion(imported) {
+  const parts = [
+    ['groups', 'importPartGroups'],
+    ['savedValues', 'importPartSavedValues'],
+    ['generators', 'importPartGenerators']
+  ]
+    .filter(([part]) => imported[part])
+    .map(([part, key]) => t(key).replace('$1', String(imported[part].length)));
 
-  return importedGroups
-    ? t('testDataImportConfirm').replace('$1', String(importedGroups.length))
-    : t('testDataImportConfirmSaved').replace('$1', String(importedValues.length));
+  return t('testDataImportConfirm').replace('$1', parts.join(', '));
 }
 
 function exportFile() {
-  const blob = new Blob([createExportText(groups, savedValues)], {type: 'application/json'});
+  const blob = new Blob([createExportText(groups, savedValues, generatorsEditor.getGenerators())], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -746,10 +719,11 @@ function resetToDefaults() {
     return;
   }
 
-  // Only the test data groups: the saved values (logins, passwords) are the user's own, there is no default for them.
+  // Only the test data groups: the saved values (logins, passwords) and the generators (masks) are the user's own,
+  // the reset would erase them.
   groups = resetGroups();
   selectedGroup = groups.length > 0 ? 0 : -1;
-  isSavedValuesSelected = false;
+  view = VIEWS.groups;
   render();
   showMessage(t('testDataResetDone'));
 }
@@ -775,14 +749,20 @@ async function handleStorageChange(event) {
     savedValues = normalizeSavedValues(getSavedValues());
     render();
   }
+
+  // Another settings tab changed the generators.
+  if (event.key === 'generators' || event.key === null) {
+    generatorsEditor.reloadGenerators();
+    render();
+  }
 }
 
 // ---------- Saved values ----------
 
 function renderSavedValuesEditor() {
-  elements.savedValuesEditor.hidden = !isSavedValuesSelected;
+  elements.savedValuesEditor.hidden = view !== VIEWS.savedValues;
 
-  if (isSavedValuesSelected) {
+  if (view === VIEWS.savedValues) {
     elements.savedValueList.replaceChildren(...savedValues.map(createSavedValueRow));
     markUnsavedValues();
   }
@@ -828,7 +808,7 @@ function createSavedValueRow(value, index) {
   note.className = 'row-note';
   note.hidden = true;
 
-  row.append(createDragHandle(), input, note, createIconButton('delete-value', 'delete'));
+  row.append(createDragHandle(), input, note, createDeleteButton('delete-value', 'delete'));
   return row;
 }
 

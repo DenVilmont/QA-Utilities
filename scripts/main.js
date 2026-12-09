@@ -6,6 +6,7 @@ import * as tab1 from './tab1.js';
 import * as tab2 from './tab2.js';
 import * as tab3 from './tab3.js';
 import * as testData from './test-data-panel.js';
+import * as generators from './generators-panel.js';
 import {SETTINGS_SECTIONS, openSettingsPage} from './settings-link.js';
 
 const elements = {};
@@ -114,6 +115,10 @@ function handleStorageChange(event) {
   if (isFullClear || changedKey === storage.SYNCED_STORAGE_KEYS.testData) {
     testData.reloadTestData();
   }
+
+  if (isFullClear || changedKey === storage.SYNCED_STORAGE_KEYS.generators) {
+    generators.reloadGenerators();
+  }
 }
 
 function loadInitialState() {
@@ -131,6 +136,7 @@ async function renderInitialUI() {
   tab2.loadSavedValues();
   tab2.loadNotebookContent();
   testData.initTestData();
+  generators.initGenerators();
   languages.applyTranslations();
   // Not awaited: the panel must not wait for the tab list to show up.
   reloadTimer.initReloadTimer().catch(error => console.error('Failed to load auto-reload timers.', error));
@@ -169,6 +175,7 @@ async function handleLanguageChange(event) {
   appState.language = languages.getCurrentLanguage();
   tab2.refreshSavedValuesView();
   testData.refreshTestDataView();
+  generators.refreshGeneratorsView();
   languages.applyTranslations();
   reloadTimer.refreshReloadTimerView();
   recorder.refreshRecorderView();

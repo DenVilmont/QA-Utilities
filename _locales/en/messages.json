@@ -195,6 +195,30 @@
    "generateTextLine": {
       "message": "Text string"
    },
+   "generatorAdd": {
+      "message": "Add generator"
+   },
+   "generatorMask": {
+      "message": "Mask"
+   },
+   "generatorName": {
+      "message": "Name"
+   },
+   "generatorNameRequired": {
+      "message": "Enter a name"
+   },
+   "generatorRegenerate": {
+      "message": "Generate again"
+   },
+   "generators": {
+      "message": "Generators"
+   },
+   "generatorsPageHint": {
+      "message": "Generators of the Utils tab: ↻ gives a new value by the mask; copying a row that has no value yet generates it first. Changes are saved at once. Drag ⠿ to reorder. A generator with an empty name or a wrong mask is not shown in the panel."
+   },
+   "generatorsSettings": {
+      "message": "Generator settings"
+   },
    "gifSize": {
       "message": "GIF size (remembered for next time)"
    },
@@ -203,6 +227,15 @@
    },
    "hexUp": {
       "message": "Increase"
+   },
+   "importPartGenerators": {
+      "message": "generators ($1)"
+   },
+   "importPartGroups": {
+      "message": "groups ($1)"
+   },
+   "importPartSavedValues": {
+      "message": "saved values ($1)"
    },
    "insertBusy": {
       "message": "Still typing the previous value: press \"Stop\" or Esc"
@@ -264,6 +297,162 @@
    "loremIpsum": {
       "message": "Lorem ipsum"
    },
+   "maskErrorEmpty": {
+      "message": "Empty brackets at position $1"
+   },
+   "maskErrorEmptyMask": {
+      "message": "Enter a mask"
+   },
+   "maskErrorNesting": {
+      "message": "A group inside a group at position $1: only one level of groups is allowed"
+   },
+   "maskErrorRepeat": {
+      "message": "Wrong repeat \"$1\" at position $2: a number from 1 to $3 is needed"
+   },
+   "maskErrorTooLong": {
+      "message": "The result is too long: $1 characters (at most $2)"
+   },
+   "maskErrorUnclosed": {
+      "message": "The bracket \"{\" at position $1 is not closed"
+   },
+   "maskErrorUnexpectedClose": {
+      "message": "\"}\" at position $1 has no opening bracket (to output it as text, write \\})"
+   },
+   "maskErrorUnknown": {
+      "message": "Unknown command $1 at position $2"
+   },
+   "maskExampleCode": {
+      "message": "code: three letters, a dash, four digits"
+   },
+   "maskExampleDate": {
+      "message": "today's date"
+   },
+   "maskExampleEmail": {
+      "message": "email that cannot exist: the .test domain is reserved and never receives mail"
+   },
+   "maskExampleLogin": {
+      "message": "login"
+   },
+   "maskExamplePhone": {
+      "message": "Spanish mobile number"
+   },
+   "maskHelpAlnum": {
+      "message": "letter or digit"
+   },
+   "maskHelpCapital": {
+      "message": "capital letter A–Z"
+   },
+   "maskHelpColumnExample": {
+      "message": "Example"
+   },
+   "maskHelpColumnMask": {
+      "message": "Mask"
+   },
+   "maskHelpColumnMeaning": {
+      "message": "What it gives"
+   },
+   "maskHelpCommands": {
+      "message": "Random characters"
+   },
+   "maskHelpDates": {
+      "message": "Date and time"
+   },
+   "maskHelpDay": {
+      "message": "day, 01–31"
+   },
+   "maskHelpDigit": {
+      "message": "digit 0–9"
+   },
+   "maskHelpEscapeBackslash": {
+      "message": "\\\\ outputs a backslash; before any other character \\ is output as it is"
+   },
+   "maskHelpEscapeBrackets": {
+      "message": "\\{ and \\} output the brackets themselves, for example in JSON"
+   },
+   "maskHelpEscapeTitle": {
+      "message": "Brackets and backslash as text"
+   },
+   "maskHelpExamples": {
+      "message": "Examples"
+   },
+   "maskHelpGroup": {
+      "message": "group: brackets with other brackets inside; everything in it is repeated together"
+   },
+   "maskHelpGroupColon": {
+      "message": "\":\" in a group is text, unless a number and the closing bracket follow it"
+   },
+   "maskHelpGroupText": {
+      "message": "a group can contain text: three digits and a dash, three times"
+   },
+   "maskHelpHours": {
+      "message": "hours, 00–23"
+   },
+   "maskHelpIntro": {
+      "message": "Text is output as it is. Commands are written in curly brackets { }. Every time a value is generated, the random characters are chosen anew. The examples on the right were generated from these masks when the page opened."
+   },
+   "maskHelpLetter": {
+      "message": "any letter, capital or small"
+   },
+   "maskHelpMinutes": {
+      "message": "minutes, 00–59"
+   },
+   "maskHelpMonth": {
+      "message": "month, 01–12"
+   },
+   "maskHelpRepeat": {
+      "message": "\":N\" before the closing bracket repeats the brackets N times (1–1000), each time with new random characters"
+   },
+   "maskHelpRepeatSeveral": {
+      "message": "the whole content of the brackets is repeated: two capital letters and a digit, twice"
+   },
+   "maskHelpRepeatTitle": {
+      "message": "Repeat and groups"
+   },
+   "maskHelpRules": {
+      "message": "Rules and common errors"
+   },
+   "maskHelpSeconds": {
+      "message": "seconds, 00–59"
+   },
+   "maskHelpSeveral": {
+      "message": "several commands in one pair of brackets: here two capital letters and a digit"
+   },
+   "maskHelpSmall": {
+      "message": "small letter a–z"
+   },
+   "maskHelpTimestamp": {
+      "message": "Unix time: seconds since 01.01.1970 (UTC), 10 digits"
+   },
+   "maskHelpTitle": {
+      "message": "How to write a mask"
+   },
+   "maskHelpYear2": {
+      "message": "year, two digits"
+   },
+   "maskHelpYear4": {
+      "message": "year, four digits"
+   },
+   "maskRuleCase": {
+      "message": "Case matters: {MM} is the month, {mm} the minutes, {dd} is an error."
+   },
+   "maskRuleInvalid": {
+      "message": "A generator with an empty name or a wrong mask is saved, but it is not shown in the panel until it is fixed."
+   },
+   "maskRuleLength": {
+      "message": "The result can be at most 10000 characters long."
+   },
+   "maskRuleMix": {
+      "message": "A date and commands cannot be in the same brackets: instead of {DDA} write {DD}{A}."
+   },
+   "maskRuleNesting": {
+      "message": "A group cannot contain another group: {{{A}}} is an error."
+   },
+   "maskRuleRepeat": {
+      "message": "The repeat is a number from 1 to 1000: {A:0} and {A:x} are errors."
+   },
+   "maskRuleTime": {
+      "message": "Date and time are local, of the moment the value is generated: when ↻ is clicked or a row without a value is copied."
+   },
    "minutesShort": {
       "message": "min"
    },
@@ -272,6 +461,9 @@
    },
    "noSiteAccess": {
       "message": "No access to websites. Click a capture button again and choose \"Allow\", or set Site access → \"On all sites\" in chrome://extensions."
+   },
+   "noValidGenerators": {
+      "message": "No valid generators configured"
    },
    "notepad": {
       "message": "Notepad"
@@ -394,19 +586,13 @@
       "message": "Import"
    },
    "testDataImportConfirm": {
-      "message": "Replace all groups with $1 groups from the file?"
-   },
-   "testDataImportConfirmBoth": {
-      "message": "Replace the groups ($1) and the saved values ($2) with the ones from the file?"
-   },
-   "testDataImportConfirmSaved": {
-      "message": "Replace the saved values with $1 values from the file?"
+      "message": "Replace with the data from the file: $1? What the file does not have stays as it is."
    },
    "testDataImportFailed": {
       "message": "The file has no test data groups"
    },
    "testDataImportHint": {
-      "message": "Load groups and saved values from a JSON file (replaces the current ones)"
+      "message": "Load groups, saved values and generators from a JSON file (replaces the current ones)"
    },
    "testDataImported": {
       "message": "Imported from the file"
@@ -439,7 +625,7 @@
       "message": "Default set restored"
    },
    "testDataResetHint": {
-      "message": "Replace all groups with the default set (saved values stay)"
+      "message": "Replace all groups with the default set (saved values and generators stay)"
    },
    "testDataSectionName": {
       "message": "Subgroup (optional)"

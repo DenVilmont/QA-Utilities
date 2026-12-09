@@ -162,6 +162,141 @@ textarea:focus {
     background-color: #784b1e;
 }
 
+/* ---------- Generators (right): name, mask, an example or the errors under the mask ---------- */
+
+.generator-row .generator-name-input {
+    flex: 0 0 160px;
+    min-width: 0;
+}
+
+.generator-mask-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: Consolas, monospace !important;
+}
+
+input[type="text"].invalid {
+    border-color: #c62828;
+    background-color: #fff5f5;
+}
+
+input[type="text"].invalid:focus {
+    box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.2);
+}
+
+.generator-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    padding: 1px 4px;
+    font-size: 12px;
+}
+
+.generator-status.has-errors {
+    display: block;
+}
+
+.generator-status .icon-button {
+    width: 24px;
+    height: 24px;
+}
+
+.generator-status .icon-button:hover {
+    color: #b36531;
+    background-color: #fbf3ee;
+}
+
+.generator-sample {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: Consolas, monospace;
+    color: #555;
+}
+
+.generator-error {
+    padding: 2px 0;
+    color: #c62828;
+}
+
+/* Help about masks under the list. */
+.mask-help {
+    margin-top: 20px;
+    color: #333;
+}
+
+.mask-help h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.mask-help h4 {
+    margin: 16px 0 6px;
+    font-size: 13px;
+    color: #b36531;
+}
+
+.mask-help p {
+    margin: 0;
+    color: #555;
+}
+
+.mask-help-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.mask-help-table th,
+.mask-help-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: top;
+}
+
+.mask-help-table th {
+    font-size: 11px;
+    font-weight: normal;
+    color: #888;
+}
+
+.mask-help-table tr:last-child td {
+    border-bottom: none;
+}
+
+.mask-help-table td:first-child {
+    width: 34%;
+    word-break: break-all;
+}
+
+.mask-help-table code {
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    background-color: #f6e7dd;
+}
+
+.mask-help-example {
+    width: 30%;
+    font-family: Consolas, monospace;
+    color: #555;
+    word-break: break-all;
+}
+
+.mask-help-rules {
+    margin: 0;
+    padding-left: 20px;
+    color: #555;
+    line-height: 1.6;
+}
+
 /* ---------- The chosen group (right) ---------- */
 
 .group-panel {

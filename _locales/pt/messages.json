@@ -195,6 +195,30 @@
    "generateTextLine": {
       "message": "Linha de texto"
    },
+   "generatorAdd": {
+      "message": "Adicionar gerador"
+   },
+   "generatorMask": {
+      "message": "Máscara"
+   },
+   "generatorName": {
+      "message": "Nome"
+   },
+   "generatorNameRequired": {
+      "message": "Digite um nome"
+   },
+   "generatorRegenerate": {
+      "message": "Gerar de novo"
+   },
+   "generators": {
+      "message": "Geradores"
+   },
+   "generatorsPageHint": {
+      "message": "Geradores da aba Utilitários: ↻ gera um novo valor pela máscara; ao copiar uma linha que ainda não tem valor, ele é gerado primeiro. As alterações são salvas na hora. Arraste por ⠿ para reordenar. Um gerador sem nome ou com máscara errada não aparece no painel."
+   },
+   "generatorsSettings": {
+      "message": "Configurações dos geradores"
+   },
    "gifSize": {
       "message": "Tamanho do GIF (fica guardado para a próxima vez)"
    },
@@ -203,6 +227,15 @@
    },
    "hexUp": {
       "message": "Aumentar"
+   },
+   "importPartGenerators": {
+      "message": "geradores ($1)"
+   },
+   "importPartGroups": {
+      "message": "grupos ($1)"
+   },
+   "importPartSavedValues": {
+      "message": "valores salvos ($1)"
    },
    "insertBusy": {
       "message": "Ainda digitando o valor anterior: clique em \"Parar\" ou Esc"
@@ -264,6 +297,162 @@
    "loremIpsum": {
       "message": "Lorem ipsum"
    },
+   "maskErrorEmpty": {
+      "message": "Chaves vazias na posição $1"
+   },
+   "maskErrorEmptyMask": {
+      "message": "Digite uma máscara"
+   },
+   "maskErrorNesting": {
+      "message": "Grupo dentro de grupo na posição $1: só é permitido um nível de grupos"
+   },
+   "maskErrorRepeat": {
+      "message": "Repetição inválida \"$1\" na posição $2: é preciso um número de 1 a $3"
+   },
+   "maskErrorTooLong": {
+      "message": "O resultado é longo demais: $1 caracteres (no máximo $2)"
+   },
+   "maskErrorUnclosed": {
+      "message": "A chave \"{\" na posição $1 não foi fechada"
+   },
+   "maskErrorUnexpectedClose": {
+      "message": "\"}\" na posição $1 não tem chave de abertura (para exibi-la como texto, escreva \\})"
+   },
+   "maskErrorUnknown": {
+      "message": "Comando desconhecido $1 na posição $2"
+   },
+   "maskExampleCode": {
+      "message": "código: três letras, um hífen, quatro dígitos"
+   },
+   "maskExampleDate": {
+      "message": "data de hoje"
+   },
+   "maskExampleEmail": {
+      "message": "e-mail que não pode existir: o domínio .test é reservado e nunca recebe mensagens"
+   },
+   "maskExampleLogin": {
+      "message": "login"
+   },
+   "maskExamplePhone": {
+      "message": "número de celular espanhol"
+   },
+   "maskHelpAlnum": {
+      "message": "letra ou dígito"
+   },
+   "maskHelpCapital": {
+      "message": "letra maiúscula A–Z"
+   },
+   "maskHelpColumnExample": {
+      "message": "Exemplo"
+   },
+   "maskHelpColumnMask": {
+      "message": "Máscara"
+   },
+   "maskHelpColumnMeaning": {
+      "message": "O que gera"
+   },
+   "maskHelpCommands": {
+      "message": "Caracteres aleatórios"
+   },
+   "maskHelpDates": {
+      "message": "Data e hora"
+   },
+   "maskHelpDay": {
+      "message": "dia, 01–31"
+   },
+   "maskHelpDigit": {
+      "message": "dígito 0–9"
+   },
+   "maskHelpEscapeBackslash": {
+      "message": "\\\\ exibe uma barra invertida; antes de qualquer outro caractere, \\ é exibida como está"
+   },
+   "maskHelpEscapeBrackets": {
+      "message": "\\{ e \\} exibem as próprias chaves, por exemplo em JSON"
+   },
+   "maskHelpEscapeTitle": {
+      "message": "Chaves e barra invertida como texto"
+   },
+   "maskHelpExamples": {
+      "message": "Exemplos"
+   },
+   "maskHelpGroup": {
+      "message": "grupo: chaves com outras chaves dentro; tudo nele é repetido junto"
+   },
+   "maskHelpGroupColon": {
+      "message": "\":\" dentro de um grupo é texto, a não ser que venham depois um número e a chave de fechamento"
+   },
+   "maskHelpGroupText": {
+      "message": "um grupo pode ter texto: três dígitos e um hífen, três vezes"
+   },
+   "maskHelpHours": {
+      "message": "horas, 00–23"
+   },
+   "maskHelpIntro": {
+      "message": "O texto é exibido como está. Os comandos são escritos entre chaves { }. A cada geração, os caracteres aleatórios são escolhidos de novo. Os exemplos à direita foram gerados com estas máscaras ao abrir a página."
+   },
+   "maskHelpLetter": {
+      "message": "qualquer letra, maiúscula ou minúscula"
+   },
+   "maskHelpMinutes": {
+      "message": "minutos, 00–59"
+   },
+   "maskHelpMonth": {
+      "message": "mês, 01–12"
+   },
+   "maskHelpRepeat": {
+      "message": "\":N\" antes da chave de fechamento repete as chaves N vezes (1–1000), cada vez com novos caracteres aleatórios"
+   },
+   "maskHelpRepeatSeveral": {
+      "message": "todo o conteúdo das chaves é repetido: duas maiúsculas e um dígito, duas vezes"
+   },
+   "maskHelpRepeatTitle": {
+      "message": "Repetição e grupos"
+   },
+   "maskHelpRules": {
+      "message": "Regras e erros comuns"
+   },
+   "maskHelpSeconds": {
+      "message": "segundos, 00–59"
+   },
+   "maskHelpSeveral": {
+      "message": "vários comandos nas mesmas chaves: aqui duas maiúsculas e um dígito"
+   },
+   "maskHelpSmall": {
+      "message": "letra minúscula a–z"
+   },
+   "maskHelpTimestamp": {
+      "message": "tempo Unix: segundos desde 01.01.1970 (UTC), 10 dígitos"
+   },
+   "maskHelpTitle": {
+      "message": "Como escrever uma máscara"
+   },
+   "maskHelpYear2": {
+      "message": "ano, dois dígitos"
+   },
+   "maskHelpYear4": {
+      "message": "ano, quatro dígitos"
+   },
+   "maskRuleCase": {
+      "message": "Maiúsculas e minúsculas contam: {MM} é o mês, {mm} os minutos, {dd} é um erro."
+   },
+   "maskRuleInvalid": {
+      "message": "Um gerador sem nome ou com máscara errada é salvo, mas não aparece no painel até ser corrigido."
+   },
+   "maskRuleLength": {
+      "message": "O resultado pode ter no máximo 10000 caracteres."
+   },
+   "maskRuleMix": {
+      "message": "Data e comandos não podem ficar nas mesmas chaves: em vez de {DDA}, escreva {DD}{A}."
+   },
+   "maskRuleNesting": {
+      "message": "Um grupo não pode conter outro grupo: {{{A}}} é um erro."
+   },
+   "maskRuleRepeat": {
+      "message": "A repetição é um número de 1 a 1000: {A:0} e {A:x} são erros."
+   },
+   "maskRuleTime": {
+      "message": "Data e hora são locais, do momento em que o valor é gerado: ao clicar em ↻ ou ao copiar uma linha sem valor."
+   },
    "minutesShort": {
       "message": "min"
    },
@@ -272,6 +461,9 @@
    },
    "noSiteAccess": {
       "message": "Sem acesso aos sites. Clique novamente num botão de captura e escolha \"Permitir\", ou em chrome://extensions defina Acesso ao site → \"Em todos os sites\"."
+   },
+   "noValidGenerators": {
+      "message": "Não há geradores válidos configurados"
    },
    "notepad": {
       "message": "Bloco de notas"
@@ -394,19 +586,13 @@
       "message": "Importar"
    },
    "testDataImportConfirm": {
-      "message": "Substituir todos os grupos por $1 grupos do arquivo?"
-   },
-   "testDataImportConfirmBoth": {
-      "message": "Substituir os grupos ($1) e os valores salvos ($2) pelos do arquivo?"
-   },
-   "testDataImportConfirmSaved": {
-      "message": "Substituir os valores salvos por $1 valores do arquivo?"
+      "message": "Substituir pelos dados do arquivo: $1? O que o arquivo não tiver fica como está."
    },
    "testDataImportFailed": {
       "message": "O arquivo não tem grupos de dados de teste"
    },
    "testDataImportHint": {
-      "message": "Carregar grupos e valores salvos de um arquivo JSON (substitui os atuais)"
+      "message": "Carregar grupos, valores salvos e geradores de um arquivo JSON (substitui os atuais)"
    },
    "testDataImported": {
       "message": "Importado do arquivo"
@@ -439,7 +625,7 @@
       "message": "Conjunto padrão restaurado"
    },
    "testDataResetHint": {
-      "message": "Substituir todos os grupos pelo conjunto padrão (os valores salvos ficam)"
+      "message": "Substituir todos os grupos pelo conjunto padrão (os valores salvos e os geradores ficam)"
    },
    "testDataSectionName": {
       "message": "Subgrupo (opcional)"
