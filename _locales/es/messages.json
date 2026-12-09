@@ -210,11 +210,14 @@
    "generatorRegenerate": {
       "message": "Generar de nuevo"
    },
+   "generatorValueEmpty": {
+      "message": "Aún no hay valor: pulsa ↻"
+   },
    "generators": {
       "message": "Generadores"
    },
    "generatorsPageHint": {
-      "message": "Generadores de la pestaña Utils: ↻ da un valor nuevo según la máscara; al copiar una fila que aún no tiene valor, primero se genera. Los cambios se guardan al momento. Arrastra por ⠿ para cambiar el orden. Un generador sin nombre o con una máscara errónea no se muestra en el panel."
+      "message": "Generadores de la pestaña Utils. El valor se guarda hasta que se vuelve a generar: con ↻ aquí o en el panel, o con cualquier cambio de la máscara. Los cambios se guardan al momento. Arrastra por ⠿ para cambiar el orden. Un generador sin nombre o con una máscara errónea no se muestra en el panel."
    },
    "generatorsSettings": {
       "message": "Ajustes de generadores"
@@ -451,7 +454,7 @@
       "message": "La repetición es un número de 1 a 1000: {A:0} y {A:x} son errores."
    },
    "maskRuleTime": {
-      "message": "La fecha y la hora son locales, del momento en que se genera el valor: al pulsar ↻ o al copiar una fila sin valor."
+      "message": "La fecha y la hora son locales, del momento en que se generó el valor (↻ o un cambio de la máscara). El valor se queda igual hasta que se vuelve a generar."
    },
    "minutesShort": {
       "message": "min"

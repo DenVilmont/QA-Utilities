@@ -210,11 +210,14 @@
    "generatorRegenerate": {
       "message": "Générer à nouveau"
    },
+   "generatorValueEmpty": {
+      "message": "Pas encore de valeur : cliquez sur ↻"
+   },
    "generators": {
       "message": "Générateurs"
    },
    "generatorsPageHint": {
-      "message": "Générateurs de l’onglet Utilitaires : ↻ donne une nouvelle valeur selon le masque ; copier une ligne qui n’a pas encore de valeur la génère d’abord. Les modifications sont enregistrées tout de suite. Faites glisser ⠿ pour changer l’ordre. Un générateur sans nom ou avec un masque erroné n’est pas affiché dans le panneau."
+      "message": "Générateurs de l’onglet Utilitaires. La valeur est conservée jusqu’à ce qu’elle soit générée de nouveau : avec ↻ ici ou dans le panneau, ou par toute modification du masque. Les modifications sont enregistrées tout de suite. Faites glisser ⠿ pour changer l’ordre. Un générateur sans nom ou avec un masque erroné n’est pas affiché dans le panneau."
    },
    "generatorsSettings": {
       "message": "Paramètres des générateurs"
@@ -451,7 +454,7 @@
       "message": "La répétition est un nombre de 1 à 1000 : {A:0} et {A:x} sont des erreurs."
    },
    "maskRuleTime": {
-      "message": "La date et l’heure sont locales, au moment de la génération : au clic sur ↻ ou à la copie d’une ligne sans valeur."
+      "message": "La date et l’heure sont locales, au moment où la valeur a été générée (↻ ou modification du masque). La valeur reste la même jusqu’à une nouvelle génération."
    },
    "minutesShort": {
       "message": "min"

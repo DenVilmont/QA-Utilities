@@ -210,11 +210,14 @@
    "generatorRegenerate": {
       "message": "Neu generieren"
    },
+   "generatorValueEmpty": {
+      "message": "Noch kein Wert: ↻ drücken"
+   },
    "generators": {
       "message": "Generatoren"
    },
    "generatorsPageHint": {
-      "message": "Generatoren des Tabs „Dienstprogramme“: ↻ liefert einen neuen Wert nach der Maske; beim Kopieren einer Zeile ohne Wert wird er zuerst generiert. Änderungen werden sofort gespeichert. An ⠿ ziehen, um die Reihenfolge zu ändern. Ein Generator ohne Namen oder mit fehlerhafter Maske wird im Panel nicht angezeigt."
+      "message": "Generatoren des Tabs „Dienstprogramme“. Der Wert bleibt gespeichert, bis er neu generiert wird: mit ↻ hier oder im Panel oder durch jede Änderung der Maske. Änderungen werden sofort gespeichert. An ⠿ ziehen, um die Reihenfolge zu ändern. Ein Generator ohne Namen oder mit fehlerhafter Maske wird im Panel nicht angezeigt."
    },
    "generatorsSettings": {
       "message": "Generator-Einstellungen"
@@ -451,7 +454,7 @@
       "message": "Die Wiederholung ist eine Zahl von 1 bis 1000: {A:0} und {A:x} sind Fehler."
    },
    "maskRuleTime": {
-      "message": "Datum und Uhrzeit sind lokal, zum Zeitpunkt der Generierung: beim Klick auf ↻ oder beim Kopieren einer Zeile ohne Wert."
+      "message": "Datum und Uhrzeit sind lokal, zum Zeitpunkt der Generierung des Werts (↻ oder Änderung der Maske). Der Wert bleibt gleich, bis er neu generiert wird."
    },
    "minutesShort": {
       "message": "Min."

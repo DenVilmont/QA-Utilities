@@ -210,11 +210,14 @@
    "generatorRegenerate": {
       "message": "Generează din nou"
    },
+   "generatorValueEmpty": {
+      "message": "Încă nu există valoare: apăsați ↻"
+   },
    "generators": {
       "message": "Generatoare"
    },
    "generatorsPageHint": {
-      "message": "Generatoarele din fila Utilitare: ↻ dă o valoare nouă după mască; la copierea unui rând care încă nu are valoare, aceasta se generează mai întâi. Modificările se salvează imediat. Trageți de ⠿ pentru a schimba ordinea. Un generator fără nume sau cu masca greșită nu apare în panou."
+      "message": "Generatoarele din fila Utilitare. Valoarea se păstrează până când este generată din nou: cu ↻ aici sau în panou ori prin orice modificare a măștii. Modificările se salvează imediat. Trageți de ⠿ pentru a schimba ordinea. Un generator fără nume sau cu masca greșită nu apare în panou."
    },
    "generatorsSettings": {
       "message": "Setări generatoare"
@@ -451,7 +454,7 @@
       "message": "Repetarea este un număr de la 1 la 1000: {A:0} și {A:x} sunt erori."
    },
    "maskRuleTime": {
-      "message": "Data și ora sunt locale, din momentul generării: la clic pe ↻ sau la copierea unui rând fără valoare."
+      "message": "Data și ora sunt locale, din momentul generării valorii (↻ sau modificarea măștii). Valoarea rămâne aceeași până când este generată din nou."
    },
    "minutesShort": {
       "message": "min"

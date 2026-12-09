@@ -185,40 +185,58 @@ input[type="text"].invalid:focus {
     box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.2);
 }
 
-.generator-status {
+/* The value: cannot be edited, looks like a read-only field; ↻ next to it. */
+.generator-value-line {
     display: flex;
     align-items: center;
     gap: 4px;
-    min-height: 24px;
-    padding: 1px 4px;
+    margin-top: 4px;
+}
+
+.generator-value {
+    flex: 1;
+    min-width: 0;
+    min-height: 18px;
+    padding: 5px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 1px solid #e3e3e3;
+    border-radius: 6px;
+    background-color: #f6f6f6;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    color: #333;
+    cursor: default;
+}
+
+.generator-value.is-empty {
+    font-family: inherit;
+    color: #999;
+}
+
+.generator-value.has-error {
+    white-space: normal;
+    font-family: inherit;
     font-size: 12px;
+    color: #c62828;
+    border-color: #f1c4c4;
+    background-color: #fff5f5;
 }
 
-.generator-status.has-errors {
-    display: block;
-}
-
-.generator-status .icon-button {
-    width: 24px;
-    height: 24px;
-}
-
-.generator-status .icon-button:hover {
+.generator-value-line .icon-button:hover:not(:disabled) {
     color: #b36531;
     background-color: #fbf3ee;
 }
 
-.generator-sample {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-family: Consolas, monospace;
-    color: #555;
+.generator-value-line .icon-button:disabled {
+    opacity: 0.35;
+    cursor: default;
 }
 
 .generator-error {
-    padding: 2px 0;
+    padding: 3px 0 0 2px;
+    font-size: 12px;
     color: #c62828;
 }
 

@@ -210,11 +210,14 @@
    "generatorRegenerate": {
       "message": "重新生成"
    },
+   "generatorValueEmpty": {
+      "message": "尚无值：请点击 ↻"
+   },
    "generators": {
       "message": "生成器"
    },
    "generatorsPageHint": {
-      "message": "“工具”选项卡的生成器：点击 ↻ 按掩码生成新值；复制尚无值的行时会先生成值。更改会立即保存。拖动 ⠿ 可调整顺序。名称为空或掩码有误的生成器不会显示在面板中。"
+      "message": "“工具”选项卡的生成器。值会一直保留，直到重新生成：在此处或面板中点击 ↻，或对掩码做任何修改。更改会立即保存。拖动 ⠿ 可调整顺序。名称为空或掩码有误的生成器不会显示在面板中。"
    },
    "generatorsSettings": {
       "message": "生成器设置"
@@ -451,7 +454,7 @@
       "message": "重复次数为 1 到 1000 的数字：{A:0} 和 {A:x} 是错误。"
    },
    "maskRuleTime": {
-      "message": "日期和时间为本地时间，取生成值的时刻：点击 ↻ 时或复制尚无值的行时。"
+      "message": "日期和时间为本地时间，取生成值的时刻（点击 ↻ 或修改掩码）。在重新生成之前，值保持不变。"
    },
    "minutesShort": {
       "message": "分钟"

@@ -210,11 +210,14 @@
    "generatorRegenerate": {
       "message": "Gerar de novo"
    },
+   "generatorValueEmpty": {
+      "message": "Ainda sem valor: clique em ↻"
+   },
    "generators": {
       "message": "Geradores"
    },
    "generatorsPageHint": {
-      "message": "Geradores da aba Utilitários: ↻ gera um novo valor pela máscara; ao copiar uma linha que ainda não tem valor, ele é gerado primeiro. As alterações são salvas na hora. Arraste por ⠿ para reordenar. Um gerador sem nome ou com máscara errada não aparece no painel."
+      "message": "Geradores da aba Utilitários. O valor fica guardado até ser gerado de novo: com ↻ aqui ou no painel, ou com qualquer alteração da máscara. As alterações são salvas na hora. Arraste por ⠿ para reordenar. Um gerador sem nome ou com máscara errada não aparece no painel."
    },
    "generatorsSettings": {
       "message": "Configurações dos geradores"
@@ -451,7 +454,7 @@
       "message": "A repetição é um número de 1 a 1000: {A:0} e {A:x} são erros."
    },
    "maskRuleTime": {
-      "message": "Data e hora são locais, do momento em que o valor é gerado: ao clicar em ↻ ou ao copiar uma linha sem valor."
+      "message": "Data e hora são locais, do momento em que o valor foi gerado (↻ ou alteração da máscara). O valor fica igual até ser gerado de novo."
    },
    "minutesShort": {
       "message": "min"

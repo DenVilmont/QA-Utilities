@@ -1,12 +1,15 @@
-// "Generators" part of the test data page: the list of generators (name + mask) and the help about masks.
+// "Generators" part of the test data page: the list of generators (name, mask, value) and the help about masks.
 // Opened from the left list of the page or by the gear of the "Generators" card (address #generators).
 // Every change is saved at once; a generator with an empty name or a wrong mask is saved too (the text is not lost
 // while it is being typed), its fields turn red with the reason, and the side panel does not show it until it is fixed.
+// The value cannot be edited: every change of the mask generates it again (a wrong mask: no value, the error is shown
+// in its place); ↻ generates a new one. The panel shows the same stored value.
 
 import {applyTranslations, t} from './languages.js';
 import {showMessage} from './notify.js';
-import {checkGenerator, isGeneratorValid, loadGenerators, normalizeGenerators, saveGenerators} from './generators.js';
-import {generateFromParsedMask} from './mask.js';
+import {
+  checkGenerator, generateValue, isGeneratorValid, loadGenerators, normalizeGenerators, saveGenerators
+} from './generators.js';
 import {REGENERATE_ICON, createValueDisplay} from './value-row.js';
 import {
   beginDrag, createDeleteButton, createDragHandle, endDrag, handleHandlePointerDown, isAfter, moveInList, showDropMark
@@ -96,57 +99,55 @@ function createGeneratorRow(generator, index) {
   maskInput.value = generator.mask;
   maskInput.setAttribute('data-i18n-placeholder', 'generatorMask');
 
-  const status = document.createElement('div');
-  status.className = 'generator-status';
-  cell.append(maskInput, status);
+  const valueLine = document.createElement('div');
+  valueLine.className = 'generator-value-line';
+
+  const valueBox = document.createElement('div');
+  valueBox.className = 'generator-value';
+
+  const regenerateButton = document.createElement('button');
+  regenerateButton.type = 'button';
+  regenerateButton.className = 'icon-button';
+  regenerateButton.setAttribute('data-action', 'regenerate');
+  regenerateButton.setAttribute('data-i18n-title', 'generatorRegenerate');
+  regenerateButton.setAttribute('data-i18n-aria-label', 'generatorRegenerate');
+  regenerateButton.innerHTML = REGENERATE_ICON;
+  valueLine.append(valueBox, regenerateButton);
+
+  const nameError = document.createElement('div');
+  nameError.className = 'generator-error';
+  cell.append(maskInput, valueLine, nameError);
 
   row.append(createDragHandle(), nameInput, cell, createDeleteButton('delete-generator', 'delete'));
   renderRowStatus(row, generator);
   return row;
 }
 
-// Under the mask: an example of the value with the ↻ button, or the errors (red).
+// The value under the mask (or the error of the mask in its place) and the error of the name.
 function renderRowStatus(row, generator) {
   const check = checkGenerator(generator);
-  const status = row.querySelector('.generator-status');
-  const errors = [];
-
-  if (check.nameError) {
-    errors.push(t(check.nameError));
-  }
-
-  if (check.mask.error) {
-    errors.push(formatMessage(check.mask.error.key, check.mask.error.params));
-  }
+  const valueBox = row.querySelector('.generator-value');
 
   row.querySelector('.generator-name-input').classList.toggle('invalid', check.nameError !== '');
   row.querySelector('.generator-mask-input').classList.toggle('invalid', Boolean(check.mask.error));
-  status.classList.toggle('has-errors', errors.length > 0);
+  row.querySelector('[data-action="regenerate"]').disabled = Boolean(check.mask.error);
 
-  if (errors.length > 0) {
-    status.replaceChildren(...errors.map(text => {
-      const line = document.createElement('div');
-      line.className = 'generator-error';
-      line.textContent = text;
-      return line;
-    }));
-    return;
+  const nameError = row.querySelector('.generator-error');
+  nameError.textContent = check.nameError ? t(check.nameError) : '';
+  nameError.hidden = !check.nameError;
+
+  valueBox.classList.toggle('has-error', Boolean(check.mask.error));
+  valueBox.classList.toggle('is-empty', !check.mask.error && generator.value === '');
+
+  if (check.mask.error) {
+    valueBox.textContent = formatMessage(check.mask.error.key, check.mask.error.params);
+  } else if (generator.value === '') {
+    valueBox.textContent = t('generatorValueEmpty');
+  } else {
+    valueBox.replaceChildren(createValueDisplay(generator.value));
   }
 
-  // The name is fine, but the example is shown only for a correct mask.
-  const sample = document.createElement('span');
-  sample.className = 'generator-sample';
-  sample.append(createValueDisplay(generateFromParsedMask(check.mask)));
-
-  const regenerateButton = document.createElement('button');
-  regenerateButton.type = 'button';
-  regenerateButton.className = 'icon-button';
-  regenerateButton.setAttribute('data-action', 'regenerate');
-  regenerateButton.title = t('generatorRegenerate');
-  regenerateButton.setAttribute('aria-label', t('generatorRegenerate'));
-  regenerateButton.innerHTML = REGENERATE_ICON;
-
-  status.replaceChildren(sample, regenerateButton);
+  valueBox.title = check.mask.error ? '' : generator.value;
 }
 
 // Messages with $1, $2...: the values are put as they are (a "$" in a mask is not a special pattern here).
@@ -181,7 +182,9 @@ function handleListInput(event) {
   if (target.classList.contains('generator-name-input')) {
     generator.name = target.value;
   } else if (target.classList.contains('generator-mask-input')) {
+    // Every character typed gives a new value, so the value always matches the mask.
     generator.mask = target.value;
+    generator.value = generateValue(generator);
   } else {
     return;
   }
@@ -202,6 +205,8 @@ function handleListClick(event) {
   const action = button.getAttribute('data-action');
 
   if (action === 'regenerate') {
+    generators[index].value = generateValue(generators[index]);
+    save();
     renderRowStatus(button.closest('.generator-row'), generators[index]);
   } else if (action === 'delete-generator') {
     generators.splice(index, 1);
