@@ -282,6 +282,9 @@
    "pageRestricted": {
       "message": "На этой странице это не работает (страницы браузера, Chrome Web Store, страницы расширений)."
    },
+   "randomEmail": {
+      "message": "Электронная почта"
+   },
    "recordChoosing": {
       "message": "Выберите, что записывать…"
    },

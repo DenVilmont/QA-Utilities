@@ -1,6 +1,7 @@
 import {t} from './languages.js';
 import {showMessage} from './notify.js';
 import {copyTextToClipboard} from './clipboard.js';
+import {generateRandomEmail} from './email.js';
 import {getCharacterFromHexInput, getSteppedHexInputValue} from './hex.js';
 import {MAX_TEXT_LENGTH, generateLoremIpsum, generateRandomText, getTextLength} from './text.js';
 
@@ -70,4 +71,20 @@ export function clearHexInput() {
 export function stepHexInput(delta) {
   const hexInput = document.getElementById('hexCharText');
   hexInput.value = getSteppedHexInputValue(hexInput.value, delta);
+}
+
+export function generateEmail() {
+  document.getElementById('randomEmailText').value = generateRandomEmail();
+}
+
+// Copies the address in the field. The address is not replaced after copying,
+// so it can be pasted twice (for example, "Email" and "Confirm email").
+export async function copyEmail() {
+  const emailInput = document.getElementById('randomEmailText');
+
+  if (!emailInput.value.trim()) {
+    generateEmail();
+  }
+
+  return copyTextToClipboard(emailInput.value.trim());
 }

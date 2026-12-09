@@ -40,6 +40,8 @@ function cacheElements() {
   elements.randomTextTextarea = document.getElementById('randomTextTextarea');
   elements.copyHexButton = document.getElementById('copyHexButton');
   elements.clearHexButton = document.getElementById('clearHexButton');
+  elements.copyEmailButton = document.getElementById('copyEmailButton');
+  elements.generateEmailButton = document.getElementById('generateEmailButton');
   elements.saveValueButton = document.getElementById('saveValueButton');
   elements.valueInput = document.getElementById('valueInput');
   elements.savedValues = document.getElementById('savedValues');
@@ -73,6 +75,8 @@ function bindEvents() {
   elements.randomTextTextarea.addEventListener('input', tab1.updateGeneratedTextLengthIndicator);
   elements.copyHexButton.addEventListener('click', tab1.copyHexCharacter);
   elements.clearHexButton.addEventListener('click', tab1.clearHexInput);
+  elements.copyEmailButton.addEventListener('click', tab1.copyEmail);
+  elements.generateEmailButton.addEventListener('click', tab1.generateEmail);
   elements.saveValueButton.addEventListener('click', tab2.saveValue);
   elements.valueInput.addEventListener('keydown', handleValueInputKeydown);
   elements.savedValues.addEventListener('click', tab2.handleSavedValueClick);
@@ -128,6 +132,8 @@ function loadInitialState() {
 async function renderInitialUI() {
   renderVersion();
   await languages.setCurrentLanguage(appState.language);
+  // A fresh address is ready each time the panel opens: one click on "copy" is enough.
+  tab1.generateEmail();
   tab2.loadSavedValues();
   tab2.loadNotebookContent();
   testData.initTestData();

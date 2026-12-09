@@ -282,6 +282,9 @@
    "pageRestricted": {
       "message": "此页面不支持该操作（浏览器页面、Chrome 网上应用店、扩展程序页面）。"
    },
+   "randomEmail": {
+      "message": "电子邮箱"
+   },
    "recordChoosing": {
       "message": "请选择要录制的内容…"
    },

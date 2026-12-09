@@ -282,6 +282,9 @@
    "pageRestricted": {
       "message": "This does not work on this page (browser pages, Chrome Web Store, extension pages)."
    },
+   "randomEmail": {
+      "message": "Email address"
+   },
    "recordChoosing": {
       "message": "Choose what to record…"
    },

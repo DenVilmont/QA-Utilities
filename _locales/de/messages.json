@@ -282,6 +282,9 @@
    "pageRestricted": {
       "message": "Auf dieser Seite funktioniert das nicht (Browserseiten, Chrome Web Store, Erweiterungsseiten)."
    },
+   "randomEmail": {
+      "message": "E-Mail-Adresse"
+   },
    "recordChoosing": {
       "message": "Wählen Sie, was aufgenommen wird…"
    },

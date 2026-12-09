@@ -282,6 +282,9 @@
    "pageRestricted": {
       "message": "Acest lucru nu funcționează pe această pagină (pagini ale browserului, Chrome Web Store, pagini de extensii)."
    },
+   "randomEmail": {
+      "message": "Adresă de e-mail"
+   },
    "recordChoosing": {
       "message": "Alegeți ce să înregistrați…"
    },
